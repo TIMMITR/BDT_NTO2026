@@ -75,7 +75,7 @@ namespace Scenes.Game
             
             _updateGroup.AddSystem(new CameraTargetMoveSystem(
                 gameContext.cameraCorridorStart,
-                gameContext.cameraCorridorEnd));
+                gameContext.cameraCorridorEnd));    
             _updateGroup.AddSystem(new BattleSystem(gameContext.gamePlan));
 
             // Блок выбора клетки и подсветки
