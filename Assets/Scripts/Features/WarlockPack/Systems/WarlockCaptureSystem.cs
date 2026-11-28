@@ -1,17 +1,16 @@
 using Configs;
 using Features.BattlePack;
-using Features.BuffPack.Components;
 using Features.BuffPack.Requests;
 using Features.ControlPointPack.Components;
 using Features.ControlPointPack.Events;
-using Features.DamagePack;
+using Features.QuickTalkPack.Events;
 using Features.UnitPack.Components;
 using Global;
 using Scellecs.Morpeh;
 
 namespace Features.WarlockPack.Systems
 {
-    public class WarlockCaptureBonusSystem : ISystem
+    public class WarlockCaptureSystem : ISystem
     {
         public World World { get; set; }
 
@@ -21,10 +20,11 @@ namespace Features.WarlockPack.Systems
         private Singletone<BattleComponent> _battle;
         
         private Stash<ControlPointComponent> _controlPointStash;
-        private Stash<DamageComponent> _damageStash;
+        private Stash<UnitComponent> _unitStash;
         
         private Request<ApplyBuffRequest> _applyBuffRequest;
         
+        private Event<QuickTalkTriggerEvent> _quickTalkTriggerEvent;
         private Event<BattleEvent> _battleEvent;
         private Event<ControlPointChangedEvent> _controlPointChangedEvent;
         
@@ -44,25 +44,30 @@ namespace Features.WarlockPack.Systems
             _battle = new Singletone<BattleComponent>(World);
             
             _controlPointStash = World.GetStash<ControlPointComponent>();
+            _unitStash = World.GetStash<UnitComponent>();
             
+            _applyBuffRequest = World.GetRequest<ApplyBuffRequest>();
+            
+            _quickTalkTriggerEvent = World.GetEvent<QuickTalkTriggerEvent>();
             _battleEvent = World.GetEvent<BattleEvent>();
             _controlPointChangedEvent = World.GetEvent<ControlPointChangedEvent>();
         }
 
         public void OnUpdate(float deltaTime)
         {
+            foreach (var _ in _battleEvent.publishedChanges)
+            {
+                _warlockData = _battle.Comp.warlockData;
+                _isUsed =  false;
+            }
+            
             if (_isUsed)
                 return;
             
             if (_warlockData != null && !_warlockData.hasControlPointInteract)
                 return;
-            
-            foreach (var _ in _battleEvent.publishedChanges)
-            {
-                _warlockData = _battle.Comp.warlockData;
-            }
 
-            foreach (var _ in _battleEvent.publishedChanges)
+            foreach (var _ in _controlPointChangedEvent.publishedChanges)
             {
                 bool isCapturedByPlayer = true;
                 
@@ -81,12 +86,28 @@ namespace Features.WarlockPack.Systems
                     continue;
                 
                 Interact();
+
+                return;
             }
         }
 
         private void Interact()
         {
+            var quickTalk = _warlockData.capturedTalk;
+            var damageBonus = _warlockData.capturedDamageBonus;
+            var buffDuration = _warlockData.capturedBuffDuration;
             
+            _quickTalkTriggerEvent.NextFrame(new QuickTalkTriggerEvent(quickTalk.Trigger));
+            
+            foreach (var unit in _unitFilter)
+            {
+                if (_unitStash.Get(unit).teamSide != TeamSide.Enemy)
+                    continue;
+                
+                _applyBuffRequest.Publish(new ApplyBuffRequest(unit, BuffStatType.Damage, damageBonus, buffDuration));
+            }
+            
+            _isUsed = true;
         }
     
         public void Dispose() {}

@@ -28,7 +28,8 @@ namespace Features.HealthPack
         {
             foreach (var request in _healthChangeRequest.Consume())
             {
-                if (!_healthStash.Has(request.entity)) continue;
+                if (!_healthStash.Has(request.entity)) 
+                    continue;
 
                 ref var healthComponent = ref _healthStash.Get(request.entity);
 

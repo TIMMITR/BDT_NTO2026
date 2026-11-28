@@ -37,9 +37,9 @@ namespace Configs
     public class WarlockInteractData
     {
         public bool hasBaseInteract; // если у базы < 50% хп => дает ей защиту
-        public float baseHpThreshold;
+        public float baseHpMultiplier; // нужен для проверки процента оставшегося хп
         public int armorAmount;
-        public int armorTurns;
+        public int baseBuffDuration;
         public QuickTalkSet armorTalk;
  
         public bool hasSpawnInteract; // если у базы < 50% хп => спавнит юнитов вокруг нее
@@ -53,6 +53,7 @@ namespace Configs
  
         public bool hasControlPointInteract; // если игрок захватил все точки => дает бафф урона юнитам
         public int capturedDamageBonus;
+        public int capturedBuffDuration;
         public QuickTalkSet capturedTalk;
     }
 }

@@ -30,6 +30,7 @@ using Features.StatePack.Systems;
 using Features.TargetPack;
 using Features.TutorialPack;
 using Features.UnitPack.Systems;
+using Features.WarlockPack.Systems;
 using Scellecs.Morpeh;
 using UnityEngine;
 
@@ -118,6 +119,12 @@ namespace Scenes.Game
             _updateGroup.AddSystem(new ChangeAnimationDataSystem(gameContext.moveDataList));
             _updateGroup.AddSystem(new PlayerPositionStateSystem());
 
+            // Блок колдуна
+            
+            _updateGroup.AddSystem(new WarlockArmorSystem());
+            _updateGroup.AddSystem(new WarlockSpawnSystem());
+            _updateGroup.AddSystem(new WarlockEmpowerSystem());
+            _updateGroup.AddSystem(new WarlockCaptureSystem());
             
 
             _updateGroup.AddSystem(new KnockbackSystem());
