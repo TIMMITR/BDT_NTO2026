@@ -75,8 +75,8 @@ namespace Features.BattlePack
     [Serializable]
     public struct BattleTileData
     {
-        [Range(-10, 10)] public int q;
-        [Range(-10, 10)] public int r;
+        [Range(-5, 5)] public int q;
+        [Range(-5, 5)] public int r;
         [Min(1)] public int moveCost;
         public bool blocked; // если это препятствие
         public UnitConfig unitConfig; // может быть пустым
@@ -85,8 +85,8 @@ namespace Features.BattlePack
     [Serializable]
     public struct ControlPointTileData
     {
-        [Range(-10, 10)] public int q;
-        [Range(-10, 10)] public int r;
+        [Range(-5, 5)] public int q;
+        [Range(-5, 5)] public int r;
         public ControlPointConfig config;
     }
     

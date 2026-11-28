@@ -7083,8 +7083,8 @@ MonoBehaviour:
   cameraCorridorEnd: {fileID: 102784863}
   moveDataList:
   - jumpHeight: 2
-    moveDuration: 1
-    rotateSpeed: 180
+    moveDuration: 0.3
+    rotateSpeed: 360
 --- !u!4 &1593132932
 Transform:
   m_ObjectHideFlags: 0
