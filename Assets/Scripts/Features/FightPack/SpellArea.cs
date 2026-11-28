@@ -17,6 +17,7 @@ namespace Features.FightPack
         {
             { SpellRangeType.Straight, new LineStrategy() },
             { SpellRangeType.Area, new AreaStrategy() },
+            { SpellRangeType.Cone, new ConeStrategy()}
         };
 
         public static bool TryAim(GridComponent gridComp, Stash<CellTileComponent> tiles, SpellConfigSo spell, CellCoord from, CellCoord to,

@@ -56,7 +56,7 @@ namespace Features.KnockbackPack.Systems
                 {
                     _damageRequest.Publish(new DamageRequest(request.source, unit, request.damage));
                     
-                    Debug.Log($"{request.source} punched {request.source} with {request.damage}");
+                    Debug.Log($"{unit} punched {request.source} with {request.damage}");
                 }
                 
                 if (path.Count < 2) 

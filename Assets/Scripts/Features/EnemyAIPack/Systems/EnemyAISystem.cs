@@ -142,10 +142,7 @@ namespace Features.EnemyAIPack.Systems
                     chosen = pair.Key;
                 }
             }
- 
-            if (chosen == null)
-                return;
-
+    
             var strategy = _strategies[chosen.Value];
 
             if (strategy.TryExecute(_context))

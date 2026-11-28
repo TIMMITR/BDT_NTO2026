@@ -34,7 +34,10 @@ namespace Features.ButtonsPack
             foreach (var _ in _lmbStartRequest.publishedChanges)
             {
                 ref var raycastComponent = ref _raycastStash.Get(_filter.First());
-                if (!raycastComponent.hasHit) return;
+                
+                if (!raycastComponent.hasHit) 
+                    continue;
+                
                 var buttonView = raycastComponent.hitCollider.gameObject.GetComponent<ButtonView>();
                 if (buttonView != null)
                 {

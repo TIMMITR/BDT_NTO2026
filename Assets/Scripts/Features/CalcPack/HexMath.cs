@@ -6,7 +6,7 @@ namespace Features.CalcPack
 {
     public static class HexMath
     {
-        public static readonly CellCoord[] Directions =
+        public static readonly List<CellCoord> Directions = new()
         {
             new(1,0),
             new(1, -1),

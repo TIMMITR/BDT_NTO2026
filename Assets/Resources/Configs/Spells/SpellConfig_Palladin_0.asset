@@ -20,8 +20,8 @@ MonoBehaviour:
   spellType: 0
   damage: 3
   range: 1
-  rangeType: 0
-  areaRadius: 1
+  rangeType: 2
+  areaRadius: 2
   manaCost: 0
   ignoreArmor: 0
   isMultipleHit: 0

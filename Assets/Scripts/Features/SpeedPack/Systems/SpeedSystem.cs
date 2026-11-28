@@ -30,8 +30,8 @@ namespace Features.SpeedPack.Systems
                 if (!_speedStash.Has(request.entity)) continue;
 
                 ref var speedComponent = ref _speedStash.Get(request.entity);
-                var newAmount = Mathf.Clamp(0, speedComponent.currentSpeed + request.amount, speedComponent.maxSpeed);
-                var delta = speedComponent.currentSpeed - newAmount;
+                var newAmount = Mathf.Clamp(speedComponent.currentSpeed + request.amount,0 , speedComponent.maxSpeed);
+                var delta = newAmount - speedComponent.currentSpeed;
 
                 speedComponent.currentSpeed = newAmount;
 
