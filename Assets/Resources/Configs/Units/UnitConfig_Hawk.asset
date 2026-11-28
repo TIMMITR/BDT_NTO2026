@@ -22,7 +22,7 @@ MonoBehaviour:
     multiplier: 1
     defence: 1
     moveSpeed: 3
-  posY: 0
+  posY: 0.15
   spellList:
   - {fileID: 11400000, guid: 0cbcddbd07d38e142a64b5fcea02b775, type: 2}
   spawnRotationY: -180

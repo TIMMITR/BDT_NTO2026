@@ -7,12 +7,6 @@ namespace Features.BuffPack.Components
     public struct BuffComponent : IComponent
     {
         public List<ActiveBuff> buffs;
-        
-        public BuffComponent(ActiveBuff buff)
-        {
-            buffs = new List<ActiveBuff>();
-            buffs.Add(buff);
-        }
     }
  
     public struct ActiveBuff

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Features.BuffPack.Components;
 using Features.BuffPack.Requests;
 using Scellecs.Morpeh;
@@ -36,7 +37,7 @@ namespace Features.BuffPack.Systems
         { 
             var component = _buffStash.Has(entity)
                 ? _buffStash.Get(entity)
-                : new BuffComponent();
+                : new BuffComponent{buffs = new List<ActiveBuff>()};
 
             component.buffs.Add(new ActiveBuff
             {

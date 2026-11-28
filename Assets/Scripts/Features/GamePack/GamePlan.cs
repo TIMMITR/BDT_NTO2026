@@ -18,5 +18,6 @@ namespace Features.GamePack
     {
         public BattlePlan  battlePlan;
         public StoryTalk storyTalkAfterBattle;
+        public StoryTalk storyTalkAfterDefeat;
     }
 }

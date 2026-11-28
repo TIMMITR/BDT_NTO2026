@@ -52,9 +52,10 @@ namespace Features.BattlePack.Systems
                 var battle = _battleFilter.First();
                 var newBattle = _gamePlan.BattleSets[request.id];
                 var plan = newBattle.battlePlan;
-                var story = newBattle.storyTalkAfterBattle;
+                var afterStory = newBattle.storyTalkAfterBattle;
+                var defeatStory = newBattle.storyTalkAfterDefeat;
                 
-                _battleStash.Set(battle, new BattleComponent(plan, story, request.id));
+                _battleStash.Set(battle, new BattleComponent(plan, defeatStory, afterStory, request.id));
                 
                 foreach (var tile in plan.Units)
                 {
@@ -94,9 +95,10 @@ namespace Features.BattlePack.Systems
         {
             var battle = _gamePlan.BattleSets[0];
             var plan = battle.battlePlan;
-            var story = battle.storyTalkAfterBattle;
+            var afterStory = battle.storyTalkAfterBattle;
+            var defeatStory = battle.storyTalkAfterDefeat;
             
-            _battleStash.Add(World.CreateEntity(), new BattleComponent(plan, story, 0));
+            _battleStash.Add(World.CreateEntity(), new BattleComponent(plan, defeatStory, afterStory, 0));
             _battleRequest.Publish(new BattleRequest{id = 0}, allowNextFrame: true);
         }
 

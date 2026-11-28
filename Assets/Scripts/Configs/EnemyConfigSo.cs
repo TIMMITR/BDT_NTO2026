@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using Features.QuickTalkPack.Data;
 using UnityEngine;
 
 namespace Configs
@@ -28,5 +30,28 @@ namespace Configs
         public float DefenceReduceValue => defenceReduceValue;
         public float DefenceIncreaseValue => defenceIncreaseValue;
         public int DefenceRadius => defenceRadius;
+    }
+    
+    [Serializable]
+    public class WarlockInteract
+    {
+        public bool armorOnLowBaseHp;
+        public float baseHpThreshold = 0.5f;
+        public int armorAmount = 10;
+        public int armorTurns = 2;
+        public QuickTalkSet armorTalk;
+ 
+        public bool spawnAroundBase;
+        public List<UnitConfig> spawnUnits = new();
+        public QuickTalkSet spawnTalk;
+ 
+        public bool empowerWhenBelowHalf;
+        public int empowerDamage = 5;
+        public int empowerHealth = 10;
+        public QuickTalkSet empowerTalk;
+ 
+        public bool damageWhenAllPointsCaptured;
+        public int capturedDamageBonus = 5;
+        public QuickTalkSet capturedTalk;
     }
 }

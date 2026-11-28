@@ -2,6 +2,7 @@ using Features.GridPack.Components;
 using Features.TransformPack;
 using Features.UnitPack.Components;
 using Features.UnitPack.Events;
+using Global;
 using Scellecs.Morpeh;
 using UnityEngine;
 
@@ -11,10 +12,10 @@ namespace Features.UnitPack.Systems
     {
         public World World { get; set; }
 
-        private Filter _gridFilter;
         private Filter _animationFilter;
+
+        private Singletone<GridComponent> _grid;    
         
-        private Stash<GridComponent> _gridStash;
         private Stash<TransformComponent> _transformStash;
         private Stash<UnitAnimationComponent> _unitAnimationStash;
         private Stash<MoveAnimationDataComponent> _animationDataStash;  
@@ -22,10 +23,8 @@ namespace Features.UnitPack.Systems
         
         public void OnAwake()
         {
-            _gridFilter = World.Filter.With<GridComponent>().Build();
             _animationFilter = World.Filter.With<UnitAnimationComponent>().Build();
             
-            _gridStash = World.GetStash<GridComponent>();
             _transformStash = World.GetStash<TransformComponent>();
             _unitAnimationStash = World.GetStash<UnitAnimationComponent>();
             _animationDataStash = World.GetStash<MoveAnimationDataComponent>();
@@ -36,11 +35,8 @@ namespace Features.UnitPack.Systems
         {
             foreach (var entity in _animationFilter)
             {
-                var gridEntity = _gridFilter.First();
-                
                 ref var animationComp = ref _unitAnimationStash.Get(entity);
-                ref var gridComp = ref _gridStash.Get(gridEntity);
-                ref var animationDataComp = ref _animationDataStash.Get(gridEntity); 
+                ref var animationDataComp = ref _animationDataStash.Get(_grid.Entity); 
                 
                 var points = animationComp.points;
                 var tr = _transformStash.Get(entity).value;
@@ -49,8 +45,8 @@ namespace Features.UnitPack.Systems
                 var jumpHeight = animationDataComp.animationData.jumpHeight;
                 var rotateSpeed = animationDataComp.animationData.rotateSpeed;
 
-                var from = gridComp.ToWorldCoord(points[animationComp.index - 1]);
-                var to = gridComp.ToWorldCoord(points[animationComp.index]);
+                var from = _grid.Comp.ToWorldCoord(points[animationComp.index - 1]);
+                var to = _grid.Comp.ToWorldCoord(points[animationComp.index]);
 
                 var baseY = _unitStash.Get(entity).posY;
                 from.y = baseY;

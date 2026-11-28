@@ -1,9 +1,8 @@
 using System;
 using System.Collections.Generic;
 using Configs;
-using Features.GridPack.Data;
 using Features.QuickTalkPack.Data;
-//using Features.QuickTalkPack.Data;
+using Features.StoryTalkPack.Data;
 using UnityEngine;
 
 namespace Features.BattlePack
@@ -32,6 +31,8 @@ namespace Features.BattlePack
         [SerializeField] private UnitConfig baseConfig;
 
         [SerializeField] private int manaReward;
+ 
+        public WarlockInteract warlockInteract;
         
         public EnemyConfigSo EnemyConfig => enemyConfig;
         public IReadOnlyList<BattleTileData> Units => units;
@@ -69,4 +70,6 @@ namespace Features.BattlePack
     {
         public GameObject prefab;
     }
+    
+    
 }
