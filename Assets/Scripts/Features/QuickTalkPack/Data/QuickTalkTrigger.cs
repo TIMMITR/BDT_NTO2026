@@ -16,6 +16,10 @@ namespace Features.QuickTalkPack.Data
         VireteDamage,
         BattleWon,
         BattleLost,
-        VireteBored
+        VireteBored,
+        HpBaseLowUnitSpawn,
+        HpBaseLowPowerUp,
+        HpUnitLow,
+        PlayerPoints
     }
 }
