@@ -125,7 +125,8 @@ namespace Scenes.Game
             _updateGroup.AddSystem(new WarlockSpawnSystem());
             _updateGroup.AddSystem(new WarlockEmpowerSystem());
             _updateGroup.AddSystem(new WarlockCaptureSystem());
-            
+
+            _updateGroup.AddSystem(new SpellUsageSystem());
 
             _updateGroup.AddSystem(new KnockbackSystem());
             _updateGroup.AddSystem(new LifetimeSystem());

@@ -12,6 +12,7 @@ namespace Features.SpellPack.Systems
         public World World { get; set; }
 
         private Singletone<PlayerSelectionTag> _selection;
+        private Singletone<UsedSpellsComponent> _usedSpells;
         
         private Stash<SelectedUnitComponent> _selectedUnitStash;
         private Stash<SpellDataComponent> _spellStash;
@@ -22,6 +23,7 @@ namespace Features.SpellPack.Systems
         public void OnAwake()
         {
             _selection = new Singletone<PlayerSelectionTag>(World);
+            _usedSpells = new Singletone<UsedSpellsComponent>(World);
             
             _spellStash = World.GetStash<SpellDataComponent>();
             _selectedUnitStash = World.GetStash<SelectedUnitComponent>();
@@ -48,7 +50,11 @@ namespace Features.SpellPack.Systems
                     continue;
 
                 var spell = list.spellList[request.index];
+                
                 if (spell == null)
+                    continue;
+
+                if (_usedSpells.Comp.usedSpells.Contains(spell))
                     continue;
 
                 if (list.currentIndex == request.index && _spellStash.Has(unit))
