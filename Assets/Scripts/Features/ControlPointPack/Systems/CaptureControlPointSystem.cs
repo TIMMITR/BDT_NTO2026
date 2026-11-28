@@ -4,8 +4,6 @@ using Features.ControlPointPack.Components;
 using Features.ControlPointPack.Events;
 using Features.GridPack;
 using Features.GridPack.Components;
-using Features.GridPack.Data;
-using Features.PathFinderPack;
 using Features.StatePack.Components;
 using Features.StatePack.Events;
 using Features.UnitPack.Components;

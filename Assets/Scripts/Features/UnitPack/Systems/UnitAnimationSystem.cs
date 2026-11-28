@@ -25,6 +25,8 @@ namespace Features.UnitPack.Systems
         {
             _animationFilter = World.Filter.With<UnitAnimationComponent>().Build();
             
+            _grid = new Singletone<GridComponent>(World);
+            
             _transformStash = World.GetStash<TransformComponent>();
             _unitAnimationStash = World.GetStash<UnitAnimationComponent>();
             _animationDataStash = World.GetStash<MoveAnimationDataComponent>();

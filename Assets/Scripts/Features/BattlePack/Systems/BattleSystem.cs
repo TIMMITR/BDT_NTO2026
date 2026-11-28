@@ -54,8 +54,9 @@ namespace Features.BattlePack.Systems
                 var plan = newBattle.battlePlan;
                 var afterStory = newBattle.storyTalkAfterBattle;
                 var defeatStory = newBattle.storyTalkAfterDefeat;
+                var warlockData = plan.EnemyConfig.warlockInteract;
                 
-                _battleStash.Set(battle, new BattleComponent(plan, defeatStory, afterStory, request.id));
+                _battleStash.Set(battle, new BattleComponent(plan, defeatStory, afterStory, warlockData, request.id));
                 
                 foreach (var tile in plan.Units)
                 {
@@ -97,8 +98,9 @@ namespace Features.BattlePack.Systems
             var plan = battle.battlePlan;
             var afterStory = battle.storyTalkAfterBattle;
             var defeatStory = battle.storyTalkAfterDefeat;
+            var warlockData = plan.EnemyConfig.warlockInteract;
             
-            _battleStash.Add(World.CreateEntity(), new BattleComponent(plan, defeatStory, afterStory, 0));
+            _battleStash.Add(World.CreateEntity(), new BattleComponent(plan, defeatStory, afterStory, warlockData, 0));
             _battleRequest.Publish(new BattleRequest{id = 0}, allowNextFrame: true);
         }
 

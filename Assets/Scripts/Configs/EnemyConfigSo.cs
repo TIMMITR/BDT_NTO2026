@@ -19,7 +19,8 @@ namespace Configs
         [SerializeField] private float defenceIncreaseValue;
         [SerializeField] private int defenceRadius;
         
-
+        public WarlockInteractData warlockInteract;
+        
         public float AttackWeight => attackWeight;
         public float AttackReduceValue => attackReduceValue;
         public float AttackIncreaseValue => attackIncreaseValue;
@@ -33,25 +34,25 @@ namespace Configs
     }
     
     [Serializable]
-    public class WarlockInteract
+    public class WarlockInteractData
     {
-        public bool armorOnLowBaseHp;
-        public float baseHpThreshold = 0.5f;
-        public int armorAmount = 10;
-        public int armorTurns = 2;
+        public bool hasBaseInteract; // если у базы < 50% хп => дает ей защиту
+        public float baseHpThreshold;
+        public int armorAmount;
+        public int armorTurns;
         public QuickTalkSet armorTalk;
  
-        public bool spawnAroundBase;
+        public bool hasSpawnInteract; // если у базы < 50% хп => спавнит юнитов вокруг нее
         public List<UnitConfig> spawnUnits = new();
         public QuickTalkSet spawnTalk;
  
-        public bool empowerWhenBelowHalf;
-        public int empowerDamage = 5;
-        public int empowerHealth = 10;
+        public bool hasPowerInteract; // если < 50% врагов => усиляет их
+        public int empowerDamage;
+        public int empowerHealth;
         public QuickTalkSet empowerTalk;
  
-        public bool damageWhenAllPointsCaptured;
-        public int capturedDamageBonus = 5;
+        public bool hasControlPointInteract; // если игрок захватил все точки => дает бафф урона юнитам
+        public int capturedDamageBonus;
         public QuickTalkSet capturedTalk;
     }
 }

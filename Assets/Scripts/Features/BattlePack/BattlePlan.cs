@@ -31,8 +31,6 @@ namespace Features.BattlePack
         [SerializeField] private UnitConfig baseConfig;
 
         [SerializeField] private int manaReward;
- 
-        public WarlockInteract warlockInteract;
         
         public EnemyConfigSo EnemyConfig => enemyConfig;
         public IReadOnlyList<BattleTileData> Units => units;
