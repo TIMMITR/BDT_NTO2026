@@ -69,9 +69,17 @@ namespace Features.UnitPack.Systems
                 Entity gridEntity = _gridFilter.First();
                 ref var gridComp = ref _gridStash.Get(gridEntity);
                 
-                var unitConfig = request.unitConfig;
-                
                 var cellCoord = request.cellCoord;
+                var unitConfig = request.unitConfig;
+
+                if (unitConfig == null)
+                {
+                    if (request.isBlocked && gridComp.cells.TryGetValue(cellCoord, out var tile))
+                        _tileStash.Get(tile).blocked = true;
+ 
+                    continue;
+                }
+                
                 var spawnPos = gridComp.ToWorldCoord(cellCoord);
                 spawnPos.y = unitConfig.PosY;
                 

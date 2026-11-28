@@ -25,6 +25,7 @@ namespace Features.BuffPack.Requests
         Damage,
         Defence,
         Speed,
-        MaxSpeed
+        MaxSpeed,
+        None
     }
 }

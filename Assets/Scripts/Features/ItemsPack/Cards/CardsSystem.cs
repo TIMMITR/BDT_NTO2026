@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Configs;
+using Features.BuffPack.Requests;
 using Features.InputPack.Requests;
 using Features.ItemsPack.Cards.Data;
 using Features.ItemsPack.Cards.Events;
@@ -9,6 +10,7 @@ using Features.ItemsPack.Cards.Views;
 using Features.ManaPack;
 using Features.RaycastPack;
 using Features.StatePack.Components;
+using Features.UnitPack.Components;
 using Global;
 using Scellecs.Morpeh;
 using UnityEngine;
@@ -20,11 +22,13 @@ namespace Features.ItemsPack.Cards
     {
         public World World { get; set; }
 
-        private Filter _filter;
+        private Filter _raycastFilter;
         private Filter _manaFilter;
+        private Filter _unitFilter;
         
         private Stash<RaycastComponent> _raycastStash;
         private Stash<ManaComponent> _manaStash;
+        private Stash<UnitComponent> _unitStash;
 
         private Singletone<TurnPhaseComponent> _turnPhase;
         
@@ -33,6 +37,7 @@ namespace Features.ItemsPack.Cards
         
         private Request<CardPickRequest> _cardPickRequest;
         private Request<ManaChangeRequest> _manaChangeRequest;
+        private Request<ApplyBuffRequest> _applyBuffRequest;
         
         private readonly WorldSettingsSo _worldSettings;
         private readonly CardsConfigSo _cardsConfig;
@@ -45,11 +50,13 @@ namespace Features.ItemsPack.Cards
 
         public void OnAwake()
         {
-            _filter = World.Filter.With<RaycastComponent>().Build();
+            _raycastFilter = World.Filter.With<RaycastComponent>().Build();
             _manaFilter = World.Filter.With<ManaComponent>().Build();
+            _unitFilter = World.Filter.With<UnitComponent>().Build();
             
             _raycastStash = World.GetStash<RaycastComponent>();
             _manaStash = World.GetStash<ManaComponent>();
+            _unitStash = World.GetStash<UnitComponent>();
 
             _turnPhase = new Singletone<TurnPhaseComponent>(World);
             
@@ -64,12 +71,16 @@ namespace Features.ItemsPack.Cards
         {
             foreach (var _ in _lmbStartEvent.publishedChanges)
             {
-                if (_turnPhase.Comp.phase != TurnPhase.Player) continue;
-                if (_filter.IsEmpty()) return;
-                ref var raycastComponent = ref _raycastStash.Get(_filter.First());
-                if (!raycastComponent.hasHit) continue;
+                if (_turnPhase.Comp.phase != TurnPhase.Player) 
+                    continue;
+                if (_raycastFilter.IsEmpty())
+                    continue;
+                ref var raycastComponent = ref _raycastStash.Get(_raycastFilter.First());
+                if (!raycastComponent.hasHit) 
+                    continue;
 
-                if (!raycastComponent.hitCollider.gameObject.GetComponent<CardItemView>()) continue;
+                if (!raycastComponent.hitCollider.gameObject.GetComponent<CardItemView>()) 
+                    continue;
                 ref var manaComp = ref _manaStash.Get(_manaFilter.First());
                 
                 // if (manaComp.currentMana < _worldSettings.cardsManaCost)
@@ -102,28 +113,57 @@ namespace Features.ItemsPack.Cards
             {
                 if (_turnPhase.Comp.phase != TurnPhase.Player) continue;
 
+                BuffStatType buffStatType = BuffStatType.None;
+                TeamSide teamSide = TeamSide.None;
+                int amount = 0;
+                int duration = 0;
+
                 switch (cardPick.cardType)
                 {
                     case CardType.TheFool: // 
-                        
+                        buffStatType = BuffStatType.MaxSpeed;
+                        teamSide = TeamSide.Player;
+                        amount = -1;
+                        duration = 1;
                         break;
                     case CardType.TheMagician: // +3 маны
-                        
+                        _manaChangeRequest.Publish(new ManaChangeRequest(3));
                         break;
-                    case CardType.TheEmperor:
-                        
+                    case CardType.TheEmperor: // +1 урон
+                        buffStatType = BuffStatType.Damage;
+                        amount = 1;
+                        teamSide = TeamSide.Player;
+                        duration = 1;
                         break;
                     case CardType.WheelOfFortune: // 
-                        
+                        buffStatType = BuffStatType.Speed;
+                        teamSide = TeamSide.Player;
+                        amount = 1;
+                        duration = 1;
                         break;
                     case CardType.TheMoon: // 
-                        
+                        buffStatType = BuffStatType.MaxHealth;
+                        teamSide = TeamSide.Player;
+                        amount = -2;
+                        duration = 3;
                         break;
                     case CardType.TheWorld: // 
-                        
+                        buffStatType = BuffStatType.Damage;
+                        teamSide = TeamSide.Enemy;
+                        amount = 1;
+                        duration = 2;
                         break;
                     default:
                         throw new ArgumentOutOfRangeException();
+                }
+                
+                if (buffStatType == BuffStatType.None)
+                    return;
+
+                foreach (var unit in _unitFilter)
+                {
+                    if (_unitStash.Get(unit).teamSide == teamSide)
+                        _applyBuffRequest.Publish(new ApplyBuffRequest(unit, buffStatType, amount, duration));
                 }
             }
         }
