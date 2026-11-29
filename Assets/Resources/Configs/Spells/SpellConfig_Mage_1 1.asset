@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7c0918ab1b1548499c9997a490daa15, type: 3}
+  m_Name: SpellConfig_Mage_1 1
+  m_EditorClassIdentifier: 
+  displayName: "\u0417\u0430\u0440\u044F\u0434 \u0432\u043E\u0437\u0434\u0443\u0445\u0430"
+  description: "\u0421\u0430\u043C\u044B\u0439 \u0432\u043E\u0437\u0434\u0443\u0445\u0430\u043D\u043D\u044B\u0439
+    \u0432\u043E\u0437\u0434\u0443\u0445\u0430\u043D"
+  icon: {fileID: 21300000, guid: f31f89798a1d59344979c918672c13bd, type: 3}
+  spellType: 0
+  damage: 1
+  range: 2
+  rangeType: 2
+  areaRadius: 0
+  manaCost: 0
+  ignoreArmor: 0
+  isMultipleHit: 1
+  canHitAllies: 1
+  strikeAtTarget: 1
+  punchDistance: 2
+  punchDamage: 1
+  punchReturnDistance: 1
+  nextSpell: {fileID: 11400000}
+  nextSpellOrigin: 0
+  nextSpellDelay: 0
+  projectilePrefab: {fileID: 5568580209136403898, guid: f317f6673f619b24fbf9143172cb028b, type: 3}
+  explosionPrefab: {fileID: 0}
+  projectileSpeed: 0
+  projectileHeight: 2
+  swayAmplitude: 0
+  explosionLifetime: 0

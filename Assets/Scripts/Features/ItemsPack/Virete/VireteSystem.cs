@@ -11,6 +11,7 @@ using Features.TutorialPack.Components;
 using Features.UnitPack.Components;
 using Global;
 using Scellecs.Morpeh;
+using UnityEngine;
 
 namespace Features.ItemsPack.Virete
 {
@@ -81,17 +82,17 @@ namespace Features.ItemsPack.Virete
                 
                 ref var manaComp = ref _manaStash.Get(_manaFilter.First());
                 
-                // if (manaComp.currentMana < _worldSettings.vireteManaCost)
-                // {
-                //     // todo сделать какой-то сигнал
-                //     Debug.Log("Недостаточно маны");
-                //     continue;
-                // }
+                if (manaComp.currentMana < _worldSettings.vireteManaCost)
+                {
+                    // todo сделать какой-то сигнал
+                    Debug.Log("Недостаточно маны");
+                    continue;
+                }
                 
-                // _manaChangeRequest.Publish(new ManaChangeRequest
-                // {
-                //     amount = -_worldSettings.vireteManaCost
-                // });
+                _manaChangeRequest.Publish(new ManaChangeRequest
+                {
+                    amount = -_worldSettings.vireteManaCost
+                });
                 
                 // todo логика выбор и Quick talk
                 int health = 0;

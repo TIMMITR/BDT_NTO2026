@@ -118,7 +118,7 @@ namespace Scenes.Game
             _updateGroup.AddSystem(new VireteSystem(globalContext.worldSettings));
             _updateGroup.AddSystem(new HourglassSystem(globalContext.worldSettings));
             _updateGroup.AddSystem(new UnitSpawnSystem());
-            _updateGroup.AddSystem(new ChangeAnimationDataSystem(gameContext.moveDataList));
+            _updateGroup.AddSystem(new ChangeAnimationDataSystem(globalContext.worldSettings.moveDataList));
             _updateGroup.AddSystem(new PlayerPositionStateSystem());
 
             // Блок колдуна

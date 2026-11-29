@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using Features.GamePack;
 using Features.OverlayPack.Views;
@@ -30,17 +29,6 @@ namespace Scenes.Game
         [Header("Camera Settings")]
         public Transform cameraCorridorStart;
         public Transform cameraCorridorEnd;
-        
-        [Header("Unit Settings")]
-        public List<AnimationData> moveDataList;
-    }
-
-    [Serializable]
-    public class AnimationData
-    {
-        public float jumpHeight;
-        public float moveDuration;
-        public float rotateSpeed;
     }
 }
   

@@ -68,6 +68,7 @@ namespace Features.ItemsPack.Cards
             
             _cardPickRequest = World.GetRequest<CardPickRequest>();
             _manaChangeRequest = World.GetRequest<ManaChangeRequest>();
+            _applyBuffRequest = World.GetRequest<ApplyBuffRequest>();
         }
 
         public void OnUpdate(float deltaTime)
@@ -88,17 +89,17 @@ namespace Features.ItemsPack.Cards
                     continue;
                 ref var manaComp = ref _manaStash.Get(_manaFilter.First());
                 
-                // if (manaComp.currentMana < _worldSettings.cardsManaCost)
-                // {
-                //     // todo сделать какой-то сигнал
-                //     Debug.Log("Недостаточно маны");
-                //     continue;
-                // }
+                if (manaComp.currentMana < _worldSettings.cardsManaCost)
+                {
+                    // todo сделать какой-то сигнал
+                    Debug.Log("Недостаточно маны");
+                    continue;
+                }
                 
-                // _manaChangeRequest.Publish(new ManaChangeRequest
-                // {
-                //     amount = -_worldSettings.cardsManaCost
-                // });
+                _manaChangeRequest.Publish(new ManaChangeRequest
+                {
+                    amount = -_worldSettings.cardsManaCost
+                });
                 
                 var availableCards = new List<CardsSo>(_cardsConfig.cards);
                 var data = new List<CardsHolderData>();

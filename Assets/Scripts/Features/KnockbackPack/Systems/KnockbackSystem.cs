@@ -62,6 +62,9 @@ namespace Features.KnockbackPack.Systems
                 if (path.Count < 2) 
                     continue;
                 
+                if (_unitAnimationStash.Has(unit))
+                    _unitAnimationStash.Get(unit).sequence.Stop();
+                
                 GridOccupancy.Move(ref _grid.Comp, _cellTileStash, _positionStash, unit, from, path[^1]);
                 _unitAnimationStash.Set(unit, new UnitAnimationComponent(path, true));
             }

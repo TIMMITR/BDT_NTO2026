@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Features.GridPack.Data;
+using PrimeTween;
 using Scellecs.Morpeh;
 
 namespace Features.UnitPack.Components
@@ -9,18 +10,18 @@ namespace Features.UnitPack.Components
         public List<CellCoord> points;
         public bool isSlide;
         
-        public bool isTurning;
         public int index;
-        public float progress;
+        public Sequence sequence;
+        public bool isStepPlaying;
 
         public UnitAnimationComponent(List<CellCoord> points, bool isSlide)
         {
             this.points = points;
             this.isSlide = isSlide;
             
-            isTurning = true;
             index = 1;
-            progress = 0f;
+            sequence = default;
+            isStepPlaying = false;
         }
     }
 }

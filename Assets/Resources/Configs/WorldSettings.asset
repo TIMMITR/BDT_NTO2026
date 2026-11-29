@@ -28,6 +28,13 @@ MonoBehaviour:
   bobbingAmplitudeBonus: {x: 0, y: 0.25}
   bobbingSpeedModifier: {x: 0.85, y: 1.15}
   randomizeBobbingPhase: 1
+  moveDataList:
+  - moveDuration: 0.6
+    arcHeight: 0.4
+    rotateSpeed: 270
+    moveEase: 13
+    rotateEase: 4
+    slideEase: 6
   colorData:
     clickedColor: {r: 0.10512066, g: 1, b: 0, a: 0.6666667}
     chosenColor: {r: 1, g: 0.50889933, b: 0, a: 0.69411767}
@@ -35,6 +42,7 @@ MonoBehaviour:
     attackColor: {r: 0.69182384, g: 0.036984242, b: 0.036984242, a: 0.6666667}
     rangeColor: {r: 0, g: 0.35031843, b: 1, a: 0.54509807}
   cardsManaCost: 2
+  hourglassManaCost: 4
   vireteManaCost: 6
   vireteDamage: 2
   vireteHealing: 2

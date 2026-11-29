@@ -3,8 +3,8 @@ using Features.GridPack.Components;
 using Features.UnitPack.Components;
 using Features.UnitPack.Events;
 using Features.UnitPack.Requests;
+using Configs;
 using Scellecs.Morpeh;
-using Scenes.Game;
 
 namespace Features.UnitPack.Systems
 {
