@@ -1219,6 +1219,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2593967583669881844, guid: cc67e945e3b0b9845a8bd2f278a7bf5e, type: 3}
+      propertyPath: m_FontData.m_Alignment
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 3225169952074518230, guid: cc67e945e3b0b9845a8bd2f278a7bf5e, type: 3}
       propertyPath: m_Name
       value: CardHolder (1)
@@ -7964,6 +7968,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2593967583669881844, guid: cc67e945e3b0b9845a8bd2f278a7bf5e, type: 3}
+      propertyPath: m_FontData.m_Alignment
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 3225169952074518230, guid: cc67e945e3b0b9845a8bd2f278a7bf5e, type: 3}
       propertyPath: m_Name
       value: CardHolder (2)
@@ -9264,6 +9272,10 @@ PrefabInstance:
     - target: {fileID: 475564338191134041, guid: cc67e945e3b0b9845a8bd2f278a7bf5e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2593967583669881844, guid: cc67e945e3b0b9845a8bd2f278a7bf5e, type: 3}
+      propertyPath: m_FontData.m_Alignment
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3225169952074518230, guid: cc67e945e3b0b9845a8bd2f278a7bf5e, type: 3}
       propertyPath: m_Name

@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardsHolderData:
     cardName: The Fool
-    cardDescription: 
+    cardDescription: "\u0421\u043D\u0438\u0436\u0435\u043D\u0438\u0435 \u043C\u0430\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0439
+      \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u0438 \u0442\u0432\u043E\u0438\u0445
+      \u044E\u043D\u0438\u0442\u043E\u0432 \u043D\u0430 1 \u043D\u0430 \u0440\u0430\u0443\u043D\u0434"
     cardType: 0
     cardUiSprite: {fileID: 21300000, guid: 0d22c2536b81cf844a0f1d4941c0e53c, type: 3}
