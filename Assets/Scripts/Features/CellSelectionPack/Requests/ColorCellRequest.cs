@@ -21,6 +21,7 @@ namespace Features.CellSelectionPack.Requests
         Clicked,
         Path,
         Attack,
-        Range
+        Range,
+        Tutorial
     }
 }

@@ -51,6 +51,7 @@ MonoBehaviour:
     pathColor: {r: 0, g: 1, b: 0.973691, a: 0.5647059}
     attackColor: {r: 0.69182384, g: 0.036984242, b: 0.036984242, a: 0.6666667}
     rangeColor: {r: 0, g: 0.35031843, b: 1, a: 0.54509807}
+    tutorialColor: {r: 0.34589437, g: 0.0016018861, b: 0.509434, a: 1}
   unitHitColor: {r: 0.93710685, g: 0.032415535, b: 0.032415535, a: 1}
   unitHealColor: {r: 0.054863155, g: 0.91823894, b: 0.054863155, a: 1}
   unitFlashDuration: 0.15

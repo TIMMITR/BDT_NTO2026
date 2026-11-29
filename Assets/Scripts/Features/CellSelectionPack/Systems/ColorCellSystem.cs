@@ -110,6 +110,9 @@ namespace Features.CellSelectionPack.Systems
                     case  ColorType.Range:
                         color = _colorData.rangeColor;
                         break;
+                    case ColorType.Tutorial:
+                        color = _colorData.tutorialColor;
+                        break;
                 }
 
                 child.GetComponent<MeshRenderer>().material.color = color;

@@ -35,6 +35,7 @@ namespace Features.ItemsPack.Cards
         
         private Event<LmbStartEvent> _lmbStartEvent;
         private Event<ShowCardsEvent> _showCardsEvent;
+        private Event<CardUsedEvent> _cardUsedEvent;
         private Event<PhaseChangedEvent> _phaseChangedEvent;
         
         private Request<CardPickRequest> _cardPickRequest;
@@ -63,6 +64,7 @@ namespace Features.ItemsPack.Cards
             
             _lmbStartEvent = World.GetEvent<LmbStartEvent>();
             _showCardsEvent  = World.GetEvent<ShowCardsEvent>();
+            _cardUsedEvent = World.GetEvent<CardUsedEvent>();
             _phaseChangedEvent = World.GetEvent<PhaseChangedEvent>();
             
             _cardPickRequest = World.GetRequest<CardPickRequest>();
@@ -119,6 +121,8 @@ namespace Features.ItemsPack.Cards
                     continue;
                 if (_tutorial.Exists && !_tutorial.Comp.allowItems)
                     continue;
+
+                _cardUsedEvent.NextFrame(new CardUsedEvent { cardType = cardPick.cardType });
 
                 BuffStatType buffStatType = BuffStatType.None;
                 TeamSide teamSide = TeamSide.None;

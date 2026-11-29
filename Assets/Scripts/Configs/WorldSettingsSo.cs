@@ -93,5 +93,6 @@ namespace Configs
         public Color pathColor;
         public Color attackColor;
         public Color rangeColor;
+        public Color tutorialColor;
     }
 }
