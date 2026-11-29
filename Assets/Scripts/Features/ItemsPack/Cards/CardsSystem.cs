@@ -10,6 +10,7 @@ using Features.ItemsPack.Cards.Views;
 using Features.ManaPack;
 using Features.RaycastPack;
 using Features.StatePack.Components;
+using Features.StatePack.Events;
 using Features.TutorialPack.Components;
 using Features.UnitPack.Components;
 using Global;
@@ -24,11 +25,9 @@ namespace Features.ItemsPack.Cards
         public World World { get; set; }
 
         private Filter _raycastFilter;
-        private Filter _manaFilter;
         private Filter _unitFilter;
         
         private Stash<RaycastComponent> _raycastStash;
-        private Stash<ManaComponent> _manaStash;
         private Stash<UnitComponent> _unitStash;
 
         private Singletone<TurnPhaseComponent> _turnPhase;
@@ -36,28 +35,27 @@ namespace Features.ItemsPack.Cards
         
         private Event<LmbStartEvent> _lmbStartEvent;
         private Event<ShowCardsEvent> _showCardsEvent;
+        private Event<PhaseChangedEvent> _phaseChangedEvent;
         
         private Request<CardPickRequest> _cardPickRequest;
         private Request<ManaChangeRequest> _manaChangeRequest;
         private Request<ApplyBuffRequest> _applyBuffRequest;
         
-        private readonly WorldSettingsSo _worldSettings;
         private readonly CardsConfigSo _cardsConfig;
         
-        public CardsSystem(CardsConfigSo cardsConfig, WorldSettingsSo worldSettings)
+        private bool _cardUsedThisTurn;
+        
+        public CardsSystem(CardsConfigSo cardsConfig)
         {
             _cardsConfig = cardsConfig;
-            _worldSettings = worldSettings;
         }
 
         public void OnAwake()
         {
             _raycastFilter = World.Filter.With<RaycastComponent>().Build();
-            _manaFilter = World.Filter.With<ManaComponent>().Build();
             _unitFilter = World.Filter.With<UnitComponent>().Build();
             
             _raycastStash = World.GetStash<RaycastComponent>();
-            _manaStash = World.GetStash<ManaComponent>();
             _unitStash = World.GetStash<UnitComponent>();
 
             _turnPhase = new Singletone<TurnPhaseComponent>(World);
@@ -65,6 +63,7 @@ namespace Features.ItemsPack.Cards
             
             _lmbStartEvent = World.GetEvent<LmbStartEvent>();
             _showCardsEvent  = World.GetEvent<ShowCardsEvent>();
+            _phaseChangedEvent = World.GetEvent<PhaseChangedEvent>();
             
             _cardPickRequest = World.GetRequest<CardPickRequest>();
             _manaChangeRequest = World.GetRequest<ManaChangeRequest>();
@@ -73,6 +72,10 @@ namespace Features.ItemsPack.Cards
 
         public void OnUpdate(float deltaTime)
         {
+            foreach (var evt in _phaseChangedEvent.publishedChanges)
+                if (evt.phase == TurnPhase.Player && evt.type == TurnType.Start)
+                    _cardUsedThisTurn = false;
+            
             foreach (var _ in _lmbStartEvent.publishedChanges)
             {
                 if (_turnPhase.Comp.phase != TurnPhase.Player) 
@@ -87,19 +90,14 @@ namespace Features.ItemsPack.Cards
 
                 if (!raycastComponent.hitCollider.gameObject.GetComponent<CardItemView>()) 
                     continue;
-                ref var manaComp = ref _manaStash.Get(_manaFilter.First());
-                
-                if (manaComp.currentMana < _worldSettings.cardsManaCost)
+                if (_cardUsedThisTurn)
                 {
                     // todo сделать какой-то сигнал
-                    Debug.Log("Недостаточно маны");
+                    Debug.Log("Карты уже использованы в этот ход");
                     continue;
                 }
                 
-                _manaChangeRequest.Publish(new ManaChangeRequest
-                {
-                    amount = -_worldSettings.cardsManaCost
-                });
+                _cardUsedThisTurn = true;
                 
                 var availableCards = new List<CardsSo>(_cardsConfig.cards);
                 var data = new List<CardsHolderData>();

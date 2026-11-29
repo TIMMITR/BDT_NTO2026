@@ -115,7 +115,7 @@ namespace Scenes.Game
             _updateGroup.AddSystem(new TutorialSystem(_playerInputActions, gameContext.tutorialSteps));
             _updateGroup.AddSystem(new BusyTagSystem());
             
-            _updateGroup.AddSystem(new CardsSystem(globalContext.cardsConfig, globalContext.worldSettings));
+            _updateGroup.AddSystem(new CardsSystem(globalContext.cardsConfig));
             _updateGroup.AddSystem(new VireteSystem(globalContext.worldSettings));
             _updateGroup.AddSystem(new HourglassSystem(globalContext.worldSettings));
             _updateGroup.AddSystem(new UnitSpawnSystem());

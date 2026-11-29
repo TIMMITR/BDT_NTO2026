@@ -28,7 +28,7 @@ MonoBehaviour:
   strikeAtTarget: 1
   punchDistance: 2
   punchDamage: 1
-  punchReturnDistance: 1
+  punchReturnDistance: 0
   nextSpell: {fileID: 11400000}
   nextSpellOrigin: 0
   nextSpellDelay: 0
