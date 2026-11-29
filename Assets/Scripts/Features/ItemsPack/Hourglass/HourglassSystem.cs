@@ -3,6 +3,7 @@ using Features.InputPack.Requests;
 using Features.ManaPack;
 using Features.RaycastPack;
 using Features.StatePack.Components;
+using Features.TutorialPack.Components;
 using Features.UnitPack.Components;
 using Global;
 using Scellecs.Morpeh;
@@ -21,6 +22,7 @@ namespace Features.ItemsPack.Hourglass
         private Stash<SkipTag> _skipTagStash;
 
         private Singletone<TurnPhaseComponent> _turnPhase;
+        private Singletone<TutorialComponent> _tutorial;
 
         private Event<LmbStartEvent> _lmbStartEvent;
         private Request<ManaChangeRequest> _manaChangeRequest;
@@ -42,6 +44,7 @@ namespace Features.ItemsPack.Hourglass
             _skipTagStash = World.GetStash<SkipTag>();
 
             _turnPhase = new Singletone<TurnPhaseComponent>(World);
+            _tutorial = new Singletone<TutorialComponent>(World);
 
             _lmbStartEvent = World.GetEvent<LmbStartEvent>();
             _manaChangeRequest = World.GetRequest<ManaChangeRequest>();
@@ -52,6 +55,7 @@ namespace Features.ItemsPack.Hourglass
             foreach (var _ in _lmbStartEvent.publishedChanges)
             {
                 if (_turnPhase.Comp.phase != TurnPhase.Player) continue;
+                if (_tutorial.Exists && !_tutorial.Comp.allowItems) continue;
                 if (_raycastFilter.IsEmpty()) return;
 
                 ref var raycastComponent = ref _raycastStash.Get(_raycastFilter.First());

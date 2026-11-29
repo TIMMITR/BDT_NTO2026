@@ -10,6 +10,7 @@ using Features.StatePack.Events;
 using Features.StoryTalkPack.Data;
 using Features.StoryTalkPack.Events;
 using Features.StoryTalkPack.Requests;
+using Features.TutorialPack.Components;
 using Features.TypingPack.Components;
 using Features.TypingPack.Requests;
 using Features.UnitPack.Components;
@@ -18,7 +19,7 @@ using Global;
 using Scellecs.Morpeh;
 using UnityEngine;
 
-namespace Features.TutorialPack
+namespace Features.TutorialPack.Systems
 {
     public enum TutorialSignal
     {
@@ -68,6 +69,9 @@ namespace Features.TutorialPack
         private Stash<UnitComponent> _unitStash;
         private Stash<TypingComponent> _typingStash;
         private Stash<TurnPhaseComponent> _phaseStash;
+        private Stash<TutorialComponent> _tutorialStash;
+
+        private Entity _tutorialEntity;
         
         private Request<StoryTalkShowRequest> _talkShowRequest;
         private Request<TypingSkipRequest> _typingSkipRequest;
@@ -106,12 +110,13 @@ namespace Features.TutorialPack
             _unitStash = World.GetStash<UnitComponent>();
             _typingStash = World.GetStash<TypingComponent>();
             _phaseStash = World.GetStash<TurnPhaseComponent>();
+            _tutorialStash = World.GetStash<TutorialComponent>();
         }
 
         public void OnUpdate(float deltaTime)
         {
-            var spellSelectedNow = PlayerSpellSelected();
-            var baseDeadNow = !_baseFilter.IsEmpty();
+            var isSpellSelected = PlayerSpellSelected();
+            var isBaseDead = !_baseFilter.IsEmpty();
 
             var sawTalkFinish = false;
             
@@ -143,13 +148,13 @@ namespace Features.TutorialPack
             {
                 TickTalk(sawTalkFinish);
             }
-            else if (SignalFired(_steps[_index].stopSignal, spellSelectedNow, baseDeadNow))
+            else if (SignalFired(_steps[_index].stopSignal, isSpellSelected, isBaseDead))
             {
                 NextStep();
             }
 
-            _spellSelectedPrev = spellSelectedNow;
-            _baseDeadPrev = baseDeadNow;
+            _spellSelectedPrev = isSpellSelected;
+            _baseDeadPrev = isBaseDead;
         }
 
         private void NextStep()
@@ -165,6 +170,8 @@ namespace Features.TutorialPack
                 }
 
                 var step = _steps[_index];
+
+                ApplyTutorial(step.stopSignal);
 
                 if (step.talk != null)
                 {
@@ -217,10 +224,41 @@ namespace Features.TutorialPack
                 NextStep();
         }
 
+        private void ApplyTutorial(TutorialSignal signal)
+        {
+            if (_tutorialEntity == default)
+                _tutorialEntity = World.CreateEntity();
+
+            var tutorial = new TutorialComponent();
+
+            switch (signal)
+            {
+                case TutorialSignal.UnitMoved:
+                    tutorial.allowMove = true;
+                    break;
+                case TutorialSignal.SpellSelected:
+                    tutorial.allowSpellSelect = true;
+                    break;
+                case TutorialSignal.SpellUsed:
+                case TutorialSignal.EnemyHit:
+                    tutorial.allowAttack = true;
+                    tutorial.allowSpellSelect = true;
+                    break;
+                case TutorialSignal.PlayerTurnEnded:
+                    tutorial.allowEndTurn = true;
+                    break;
+            }
+
+            _tutorialStash.Set(_tutorialEntity, tutorial);
+        }
+
         private void Finish()
         {
             _isFinished = true;
-            
+
+            if (_tutorialEntity != default && _tutorialStash.Has(_tutorialEntity))
+                _tutorialStash.Remove(_tutorialEntity);
+
             Debug.Log("Step finished");
         }
 

@@ -1,4 +1,3 @@
-using Configs;
 using Features.EnemyAIPack.Requests;
 using Features.HealthPack;
 using Global;

@@ -12,10 +12,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 496eb44e4608e2e4f8f2e64f7c538f14, type: 3}
   m_Name: EnemyConfig_Test
   m_EditorClassIdentifier: 
-  attackWeight: 2
+  attackWeight: 3
   attackReduceValue: 0.2
-  captureWeight: 3
-  captureReduceValue: 0.6
+  attackIncreaseValue: 4
+  captureWeight: 2
+  captureReduceValue: 1.5
+  captureIncreaseValue: 1
   defenceWeight: 1
   defenceReduceValue: 0.1
+  defenceIncreaseValue: 2.5
   defenceRadius: 1
+  warlockInteract:
+    hasBaseInteract: 0
+    baseHpMultiplier: 0
+    armorAmount: 0
+    baseBuffDuration: 0
+    armorTalk: {fileID: 0}
+    hasSpawnInteract: 0
+    spawnUnits: []
+    spawnTalk: {fileID: 0}
+    hasPowerInteract: 0
+    empowerDamage: 0
+    empowerHealth: 0
+    empowerTalk: {fileID: 0}
+    hasControlPointInteract: 0
+    capturedDamageBonus: 0
+    capturedBuffDuration: 0
+    capturedTalk: {fileID: 0}

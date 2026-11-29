@@ -13,6 +13,8 @@ namespace Global
             _stash = world.GetStash<T>();
         }
 
+        public bool Exists => !_filter.IsEmpty();
+
         public Entity Entity => _filter.First();
         public ref T Comp => ref _stash.Get(_filter.First());
     }

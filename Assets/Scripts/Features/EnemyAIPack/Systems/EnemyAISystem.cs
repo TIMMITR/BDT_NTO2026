@@ -142,11 +142,23 @@ namespace Features.EnemyAIPack.Systems
                     chosen = pair.Key;
                 }
             }
-    
+
+            var unitName = _unitStash.Get(unit).characterName;
+
+            Debug.Log($"{unitName} думает. Веса: атака {weights[EnemyAIAction.Attack]}, " +
+                      $"захват {weights[EnemyAIAction.Capture]}, защита {weights[EnemyAIAction.Defence]}. Выбрал: {chosen}");
+
             var strategy = _strategies[chosen.Value];
 
             if (strategy.TryExecute(_context))
+            {
                 _changeWeightRequest.Publish(new ChangeWeightRequest(chosen.Value, ChangeWeightType.Decrease), allowNextFrame: true);
+                Debug.Log($"{unitName}: {chosen} — выполнил успешно");
+            }
+            else
+            {
+                Debug.Log($"{unitName}: {chosen} — не получилось");
+            }
         }
         
         private void BeginPhase()

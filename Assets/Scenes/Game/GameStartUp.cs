@@ -29,6 +29,7 @@ using Features.SpellPack.Systems;
 using Features.StatePack.Systems;
 using Features.TargetPack;
 using Features.TutorialPack;
+using Features.TutorialPack.Systems;
 using Features.UnitPack.Systems;
 using Features.WarlockPack.Systems;
 using Scellecs.Morpeh;
@@ -108,6 +109,7 @@ namespace Scenes.Game
             _updateGroup.AddSystem(new EnemyWeightsSystem());
             _updateGroup.AddSystem(new ChangeDefenceWeightSystem());
             _updateGroup.AddSystem(new ChangeAttackWeightSystem());
+            _updateGroup.AddSystem(new ChangeCaptureWeightSystem());
 
             _updateGroup.AddSystem(new TutorialSystem(_playerInputActions, gameContext.tutorialSteps));
             _updateGroup.AddSystem(new BusyTagSystem());

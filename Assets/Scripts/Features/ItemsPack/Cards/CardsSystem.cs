@@ -10,6 +10,7 @@ using Features.ItemsPack.Cards.Views;
 using Features.ManaPack;
 using Features.RaycastPack;
 using Features.StatePack.Components;
+using Features.TutorialPack.Components;
 using Features.UnitPack.Components;
 using Global;
 using Scellecs.Morpeh;
@@ -31,6 +32,7 @@ namespace Features.ItemsPack.Cards
         private Stash<UnitComponent> _unitStash;
 
         private Singletone<TurnPhaseComponent> _turnPhase;
+        private Singletone<TutorialComponent> _tutorial;
         
         private Event<LmbStartEvent> _lmbStartEvent;
         private Event<ShowCardsEvent> _showCardsEvent;
@@ -59,6 +61,7 @@ namespace Features.ItemsPack.Cards
             _unitStash = World.GetStash<UnitComponent>();
 
             _turnPhase = new Singletone<TurnPhaseComponent>(World);
+            _tutorial = new Singletone<TutorialComponent>(World);
             
             _lmbStartEvent = World.GetEvent<LmbStartEvent>();
             _showCardsEvent  = World.GetEvent<ShowCardsEvent>();
@@ -72,6 +75,8 @@ namespace Features.ItemsPack.Cards
             foreach (var _ in _lmbStartEvent.publishedChanges)
             {
                 if (_turnPhase.Comp.phase != TurnPhase.Player) 
+                    continue;
+                if (_tutorial.Exists && !_tutorial.Comp.allowItems)
                     continue;
                 if (_raycastFilter.IsEmpty())
                     continue;
@@ -111,7 +116,10 @@ namespace Features.ItemsPack.Cards
 
             foreach (var cardPick in _cardPickRequest.Consume())
             {
-                if (_turnPhase.Comp.phase != TurnPhase.Player) continue;
+                if (_turnPhase.Comp.phase != TurnPhase.Player) 
+                    continue;
+                if (_tutorial.Exists && !_tutorial.Comp.allowItems)
+                    continue;
 
                 BuffStatType buffStatType = BuffStatType.None;
                 TeamSide teamSide = TeamSide.None;

@@ -12,6 +12,7 @@ using Features.InputPack.Requests;
 using Features.SpeedPack;
 using Features.SpellPack.Components;
 using Features.StatePack.Components;
+using Features.TutorialPack.Components;
 using Features.UnitPack.Components;
 using Features.UnitPack.Requests;
 using Global;
@@ -27,6 +28,7 @@ namespace Features.CellSelectionPack.Systems
         private Singletone<GridComponent> _grid;
         private Singletone<PlayerSelectionTag> _selection;
         private Singletone<UsedSpellsComponent> _usedSpells;
+        private Singletone<TutorialComponent> _tutorial;
 
         private Stash<ChosenCellComponent> _chosenCellStash;
         private Stash<SelectedUnitComponent> _selectedUnitStash;
@@ -51,6 +53,8 @@ namespace Features.CellSelectionPack.Systems
             _grid = new Singletone<GridComponent>(World);
             _selection = new Singletone<PlayerSelectionTag>(World);
             _turnPhase = new Singletone<TurnPhaseComponent>(World);
+            _usedSpells = new Singletone<UsedSpellsComponent>(World);
+            _tutorial = new Singletone<TutorialComponent>(World);
 
             _chosenCellStash = World.GetStash<ChosenCellComponent>();
             _selectedUnitStash = World.GetStash<SelectedUnitComponent>();
@@ -121,19 +125,22 @@ namespace Features.CellSelectionPack.Systems
         private void GiveOrder(Entity unit, CellCoord target)
         {
             var selection = _selection.Entity;
-            
-            if (_plannedAttackStash.Has(_selection.Entity))
+
+            var tutorialActive = _tutorial.Exists;
+            var tutorial = tutorialActive ? _tutorial.Comp : default;
+
+            if (_plannedAttackStash.Has(selection) && (!tutorialActive || tutorial.allowAttack))
             {
                 var attack = _plannedAttackStash.Get(selection);
                 _attackDesireStash.Set(unit, new AttackDesireComponent(target, attack.spell));
             }
-            
+
             if (!_plannedPathStash.Has(selection))
                 return;
 
             var path = _plannedPathStash.Get(selection).path;
 
-            if (path.Count > 1)
+            if (path.Count > 1 && (!tutorialActive || tutorial.allowMove))
                 _moveUnitRequest.Publish(new MoveUnitRequest(unit, new List<CellCoord>(path)));
         }
 
