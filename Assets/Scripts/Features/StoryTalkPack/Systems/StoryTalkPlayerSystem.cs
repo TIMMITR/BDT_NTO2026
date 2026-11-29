@@ -1,4 +1,5 @@
 using Features.OverlayPack.Views;
+using Features.PlayerPack.Requests;
 using Features.StoryTalkPack.Data;
 using Features.StoryTalkPack.Events;
 using Features.StoryTalkPack.Requests;
@@ -20,6 +21,7 @@ namespace Features.StoryTalkPack.Systems
         private Event<StoryTalkStartEvent> _talkStartedEvent;
         private Event<StoryTalkFinishEvent> _talkFinishedEvent;
         private Request<BattleUiRequest> _battleUIRequest;
+        private Request<PlayerStateChangeRequest> _stateChangeRequest;
         
 
         private readonly StoryTalk _introTalk;
@@ -41,6 +43,7 @@ namespace Features.StoryTalkPack.Systems
             _talkStartedEvent = World.GetEvent<StoryTalkStartEvent>();
             _talkFinishedEvent = World.GetEvent<StoryTalkFinishEvent>();
             _battleUIRequest = World.GetRequest<BattleUiRequest>();
+            _stateChangeRequest = World.GetRequest<PlayerStateChangeRequest>();
             
             _showTalkRequest.Publish(new StoryTalkShowRequest(_introTalk), allowNextFrame:true);
         }
@@ -54,6 +57,7 @@ namespace Features.StoryTalkPack.Systems
                 _activeTalk = request.talk;
                 _lineIndex = 0;
 
+                _stateChangeRequest.Publish(new PlayerStateChangeRequest { positionState = false }, allowNextFrame: true);
                 _talkStartedEvent.NextFrame(new StoryTalkStartEvent {talk = _activeTalk });
 
                 if (!PlayLine())

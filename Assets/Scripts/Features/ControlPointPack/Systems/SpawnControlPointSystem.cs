@@ -1,6 +1,7 @@
 using Configs;
 using Features.ControlPointPack.Components;
 using Features.ControlPointPack.Requests;
+using Features.GridPack;
 using Features.GridPack.Components;
 using Features.GridPack.Data;
 using Features.TransformPack;
@@ -19,6 +20,7 @@ namespace Features.ControlPointPack.Systems
         private Stash<ControlPointComponent> _controlPointStash;
         private Stash<TransformComponent> _transformStash;
         private Stash<CellTileComponent> _cellTileStash;
+        private Stash<CellPositionComponent> _positionStash;
         
         private Request<SpawnControlPointRequest> _spawnControlPointRequest;
 
@@ -30,6 +32,7 @@ namespace Features.ControlPointPack.Systems
             _controlPointStash = World.GetStash<ControlPointComponent>();
             _transformStash = World.GetStash<TransformComponent>();
             _cellTileStash = World.GetStash<CellTileComponent>();
+            _positionStash = World.GetStash<CellPositionComponent>();
             
             _spawnControlPointRequest = World.GetRequest<SpawnControlPointRequest>();
         }
@@ -50,7 +53,7 @@ namespace Features.ControlPointPack.Systems
                 _controlPointStash.Add(entity, new ControlPointComponent(request.cellCoord, TeamSide.None));
                 _transformStash.Add(entity, new TransformComponent(obj.transform));
                 
-                _cellTileStash.Get(gridComp.cells[request.cellCoord]).blocked = true;
+                GridOccupancy.Place(ref gridComp, _cellTileStash, _positionStash, entity, request.cellCoord, true);
             }
         }
     

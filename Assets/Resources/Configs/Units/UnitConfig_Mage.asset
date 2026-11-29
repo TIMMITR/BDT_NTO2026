@@ -18,7 +18,7 @@ MonoBehaviour:
   teamSide: 0
   prefab: {fileID: 7254909309299036303, guid: ba9f549629afbc24fb830b7779a83639, type: 3}
   stats:
-    maxHealth: 10
+    maxHealth: 15
     multiplier: 1
     defence: 1
     moveSpeed: 3

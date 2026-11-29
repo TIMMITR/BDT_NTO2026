@@ -105,6 +105,12 @@ namespace Features.EnemyAIPack.Systems
  
             var unit = _units[_currentIndex];
 
+            if (World.IsDisposed(unit))
+            {
+                _currentIndex++;
+                return;
+            }
+
             if (_skipTagStash.Has(unit))
             {
                 _skipTagStash.Remove(unit);

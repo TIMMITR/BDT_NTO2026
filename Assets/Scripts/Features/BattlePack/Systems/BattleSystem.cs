@@ -1,7 +1,9 @@
 using Features.ControlPointPack.Requests;
 using Features.GamePack;
+using Features.GridPack.Components;
 using Features.GridPack.Data;
 using Features.UnitPack.Requests;
+using Global;
 using Scellecs.Morpeh;
 
 namespace Features.BattlePack.Systems
@@ -12,7 +14,10 @@ namespace Features.BattlePack.Systems
 
         private Filter _battleFilter;
         
+        private Singletone<GridComponent> _grid;
+        
         private Stash<BattleComponent> _battleStash;
+        private Stash<CellTileComponent> _tileStash;
         
         private Request<BattleRequest> _battleRequest; 
         private Request<UnitSpawnRequest> _unitSpawnRequest;
@@ -31,7 +36,10 @@ namespace Features.BattlePack.Systems
         {
             _battleFilter = World.Filter.With<BattleComponent>().Build();
             
+            _grid = new Singletone<GridComponent>(World);
+            
             _battleStash = World.GetStash<BattleComponent>();
+            _tileStash = World.GetStash<CellTileComponent>();
             
             _battleRequest = World.GetRequest<BattleRequest>();
             _unitSpawnRequest =  World.GetRequest<UnitSpawnRequest>();
@@ -57,6 +65,8 @@ namespace Features.BattlePack.Systems
                 var warlockData = plan.EnemyConfig.warlockInteract;
                 
                 _battleStash.Set(battle, new BattleComponent(plan, defeatStory, afterStory, warlockData, request.id));
+                
+                ClearGrid();
                 
                 foreach (var tile in plan.Units)
                 {
@@ -90,6 +100,14 @@ namespace Features.BattlePack.Systems
                 
                 break;
             }
+        }
+
+        private void ClearGrid()
+        {
+            _grid.Comp.takenCells.Clear();
+
+            foreach (var tileEntity in _grid.Comp.cells.Values)
+                _tileStash.Get(tileEntity).blocked = false;
         }
 
         private void StartFirstBattle()

@@ -107,6 +107,9 @@ namespace Features.UnitPack.Systems
 
             return sequence.Group(Tween.Custom(0f, 1f, data.moveDuration, t =>
             {
+                if (tr == null)
+                    return;
+
                 var pos = Vector3.LerpUnclamped(from, to, t);
                 pos.y = baseY + arcHeight * 4f * t * (1f - t);
                 tr.position = pos;
