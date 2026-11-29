@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 496eb44e4608e2e4f8f2e64f7c538f14, type: 3}
+  m_Name: EnemyConfig_Learning
+  m_EditorClassIdentifier: 
+  attackWeight: 1.8
+  attackReduceValue: 0.2
+  attackIncreaseValue: 1
+  captureWeight: 2
+  captureReduceValue: 1.5
+  captureIncreaseValue: 1
+  defenceWeight: 1
+  defenceReduceValue: 0.1
+  defenceIncreaseValue: 2.5
+  defenceRadius: 1
+  warlockInteract:
+    hasBaseInteract: 0
+    baseHpMultiplier: 0
+    armorAmount: 0
+    baseBuffDuration: 0
+    armorTalk: {fileID: 0}
+    hasSpawnInteract: 0
+    spawnUnits: []
+    spawnTalk: {fileID: 0}
+    hasPowerInteract: 0
+    empowerDamage: 0
+    empowerHealth: 0
+    empowerTalk: {fileID: 0}
+    hasControlPointInteract: 0
+    capturedDamageBonus: 0
+    capturedBuffDuration: 0
+    capturedTalk: {fileID: 0}

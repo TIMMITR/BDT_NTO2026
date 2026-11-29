@@ -1,5 +1,6 @@
 using Features.AudioPack.Systems;
 using Features.BattlePack.Systems;
+using Features.BuffPack.Systems;
 using Features.BusyPack;
 using Features.CameraPack.Systems;
 using Features.CellSelectionPack.Systems;
@@ -127,6 +128,11 @@ namespace Scenes.Game
             _updateGroup.AddSystem(new WarlockSpawnSystem());
             _updateGroup.AddSystem(new WarlockEmpowerSystem());
             _updateGroup.AddSystem(new WarlockCaptureSystem());
+            
+            // Блок баффов
+            
+            _updateGroup.AddSystem(new BuffApplySystem());
+            _updateGroup.AddSystem(new BuffExpireSystem());
 
             _updateGroup.AddSystem(new SpellUsageSystem());
 

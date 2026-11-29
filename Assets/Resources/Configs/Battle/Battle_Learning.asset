@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20c9569e8c5c9294a969bd8f09829ba4, type: 3}
   m_Name: Battle_Learning
   m_EditorClassIdentifier: 
-  enemyConfig: {fileID: 11400000, guid: 3d08ca17db142434ea337db3ba237a4b, type: 2}
+  enemyConfig: {fileID: 11400000, guid: 29032ddd815b284498718f3314bbad3c, type: 2}
   units:
   - q: 0
     r: -2

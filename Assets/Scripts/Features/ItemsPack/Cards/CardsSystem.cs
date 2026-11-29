@@ -136,7 +136,7 @@ namespace Features.ItemsPack.Cards
                         duration = 1;
                         break;
                     case CardType.TheMagician: // +3 маны
-                        _manaChangeRequest.Publish(new ManaChangeRequest(3));
+                        _manaChangeRequest.Publish(new ManaChangeRequest(2));
                         break;
                     case CardType.TheEmperor: // +1 урон
                         buffStatType = BuffStatType.Damage;
@@ -145,9 +145,9 @@ namespace Features.ItemsPack.Cards
                         duration = 1;
                         break;
                     case CardType.WheelOfFortune: // 
-                        buffStatType = BuffStatType.Speed;
+                        buffStatType = BuffStatType.Health;
                         teamSide = TeamSide.Player;
-                        amount = 1;
+                        amount = 2;
                         duration = 1;
                         break;
                     case CardType.TheMoon: // 
