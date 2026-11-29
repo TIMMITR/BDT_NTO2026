@@ -2,6 +2,8 @@ using Features.ControlPointPack.Requests;
 using Features.GamePack;
 using Features.GridPack.Components;
 using Features.GridPack.Data;
+using Features.StoryTalkPack.Data;
+using Features.StoryTalkPack.Events;
 using Features.UnitPack.Requests;
 using Global;
 using Scellecs.Morpeh;
@@ -24,12 +26,16 @@ namespace Features.BattlePack.Systems
         private Request<SpawnControlPointRequest> _spawnControlPointRequest;
         
         private Event<BattleEvent> _battleEvent;
-        
-        private readonly GamePlan _gamePlan;
+        private Event<StoryTalkFinishEvent> _storyTalkFinishEvent;
 
-        public BattleSystem(GamePlan gamePlan)
+        private readonly GamePlan _gamePlan;
+        private readonly StoryTalk _introTalk;
+        private bool _firstBattlePending;
+
+        public BattleSystem(GamePlan gamePlan, StoryTalk introTalk)
         {
             _gamePlan = gamePlan;
+            _introTalk = introTalk;
         }
         
         public void OnAwake()
@@ -46,12 +52,16 @@ namespace Features.BattlePack.Systems
             _spawnControlPointRequest = World.GetRequest<SpawnControlPointRequest>();
             
             _battleEvent = World.GetEvent<BattleEvent>();
-            
+            _storyTalkFinishEvent = World.GetEvent<StoryTalkFinishEvent>();
+
             StartFirstBattle();
         }
 
         public void OnUpdate(float deltaTime)
         {
+            if (_firstBattlePending)
+                TryStartFirstBattle();
+
             foreach (var request in _battleRequest.Consume())
             {
                 if (request.id < 0 || request.id > _gamePlan.BattleSets.Count)
@@ -119,6 +129,29 @@ namespace Features.BattlePack.Systems
             var warlockData = plan.EnemyConfig.warlockInteract;
             
             _battleStash.Add(World.CreateEntity(), new BattleComponent(plan, defeatStory, afterStory, warlockData, 0));
+            _firstBattlePending = true;
+        }
+
+        private void TryStartFirstBattle()
+        {
+            var introFinished = _introTalk == null;
+
+            if (!introFinished)
+            {
+                foreach (var evt in _storyTalkFinishEvent.publishedChanges)
+                {
+                    if (evt.talk != _introTalk)
+                        continue;
+
+                    introFinished = true;
+                    break;
+                }
+            }
+
+            if (!introFinished)
+                return;
+
+            _firstBattlePending = false;
             _battleRequest.Publish(new BattleRequest{id = 0}, allowNextFrame: true);
         }
 

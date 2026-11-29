@@ -35,6 +35,16 @@ MonoBehaviour:
     moveEase: 13
     rotateEase: 4
     slideEase: 6
+  spawnAnimation:
+    playerFlyDirection: {x: 0, y: -1}
+    enemyFlyDirection: {x: 0, y: 1}
+    directionSpread: 180
+    distance: 3
+    height: 5
+    duration: 1.2
+    staggerDelay: 0.06
+    ease: 9
+    dropEase: 8
   colorData:
     clickedColor: {r: 0.10512066, g: 1, b: 0, a: 0.6666667}
     chosenColor: {r: 1, g: 0.50889933, b: 0, a: 0.69411767}

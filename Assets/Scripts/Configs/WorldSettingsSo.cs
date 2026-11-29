@@ -35,6 +35,9 @@ namespace Configs
         [Header("Unit Movement")]
         public List<AnimationData> moveDataList = new() { new AnimationData() };
 
+        [Header("Unit Spawn")]
+        public SpawnAnimationData spawnAnimation = new();
+
         [Header("Color")]
         public ColorData colorData;
 
@@ -66,6 +69,20 @@ namespace Configs
         public Ease moveEase = Ease.InOutQuart;
         public Ease rotateEase = Ease.InOutSine;
         public Ease slideEase = Ease.OutQuad;
+    }
+
+    [Serializable]
+    public class SpawnAnimationData
+    {
+        public Vector2 playerFlyDirection = new(0f, -1f); // базовое направление прилёта юнитов игрока (XZ)
+        public Vector2 enemyFlyDirection = new(0f, 1f); // базовое направление прилёта юнитов колдуна (XZ)
+        [Range(0f, 180f)] public float directionSpread = 180f; // случайный разброс угла прилёта (±); 180 — со всего круга
+        public float distance = 0.8f; // горизонтальный сдвиг точки старта от клетки
+        public float height = 3f; // высота, с которой юнит падает на клетку
+        [Min(0.01f)] public float duration = 0.6f;
+        public float staggerDelay = 0.06f; // задержка между юнитами в одной пачке
+        public Ease ease = Ease.OutCubic; // плавность горизонтального движения
+        public Ease dropEase = Ease.InQuad; // плавность падения по вертикали (InQuad — разгон вниз)
     }
 
     [Serializable]

@@ -12,6 +12,7 @@ using Features.TransformPack;
 using Features.UnitPack.Components;
 using Features.UnitPack.Requests;
 using Global;
+using PrimeTween;
 using Scellecs.Morpeh;
 using UnityEngine;
 
@@ -41,7 +42,15 @@ namespace Features.UnitPack.Systems
         private Stash<BaseTag> _baseTagStash;
         
         private Request<UnitSpawnRequest> _request;
-        
+
+        private readonly WorldSettingsSo _settings;
+        private int _spawnIndex;
+
+        public UnitSpawnSystem(WorldSettingsSo settings)
+        {
+            _settings = settings;
+        }
+
         public void OnAwake()
         {
             _gridFilter = World.Filter.With<GridComponent>().Build();
@@ -68,6 +77,8 @@ namespace Features.UnitPack.Systems
 
         public void OnUpdate(float deltaTime)
         {
+            _spawnIndex = 0;
+
             foreach (var request in _request.Consume())
             {
                 Entity gridEntity = _gridFilter.First();
@@ -86,9 +97,13 @@ namespace Features.UnitPack.Systems
                 
                 var spawnPos = gridComp.ToWorldCoord(cellCoord);
                 spawnPos.y = unitConfig.PosY;
-                
+
+                var startPos = GetFlyStartPos(spawnPos, unitConfig.TeamSide);
+
                 Entity newUnit = World.CreateEntity();
-                var unitObj = Object.Instantiate(unitConfig.Prefab, spawnPos, Quaternion.Euler(0f, unitConfig.SpawnRotationY, 0f));
+                var unitObj = Object.Instantiate(unitConfig.Prefab, startPos, Quaternion.Euler(0f, unitConfig.SpawnRotationY, 0f));
+                PlayFlyIn(unitObj.transform, startPos, spawnPos, _spawnIndex * _settings.spawnAnimation.staggerDelay);
+                _spawnIndex++;
                 var mr = unitObj.GetComponent<MeshRenderer>();
                 
                 _meshRendererStash.Add(newUnit, new MeshRendererComponent { value = mr });
@@ -100,7 +115,7 @@ namespace Features.UnitPack.Systems
 
                 var spells = unitConfig.SpellList;
 
-                if (spells.Count > 0) // для сооружений без спелов
+                if (spells.Count > 0)
                 {
                     _spellListStash.Add(newUnit, new SpellListComponent(spells));
                     
@@ -115,6 +130,44 @@ namespace Features.UnitPack.Systems
                 
                 GridOccupancy.Place(ref gridComp, _tileStash, _positionStash, newUnit, cellCoord, request.isBlocked);
             }
+        }
+
+        private Vector3 GetFlyStartPos(in Vector3 target, TeamSide teamSide)
+        {
+            var anim = _settings.spawnAnimation;
+            var flyDirection = teamSide == TeamSide.Player ? anim.playerFlyDirection : anim.enemyFlyDirection;
+
+            if (flyDirection.sqrMagnitude < 0.0001f)
+                flyDirection = Vector2.up;
+
+            var angle = Random.Range(-anim.directionSpread, anim.directionSpread) * Mathf.Deg2Rad;
+            var cos = Mathf.Cos(angle);
+            var sin = Mathf.Sin(angle);
+            var dir = new Vector3(
+                flyDirection.x * cos - flyDirection.y * sin,
+                0f,
+                flyDirection.x * sin + flyDirection.y * cos).normalized;
+
+            return target + dir * anim.distance + Vector3.up * anim.height;
+        }
+
+        private void PlayFlyIn(Transform tr, Vector3 from, Vector3 to, float startDelay)
+        {
+            var anim = _settings.spawnAnimation;
+
+            Tween.Custom(new Vector2(from.x, from.z), new Vector2(to.x, to.z), anim.duration, v =>
+            {
+                if (tr == null)
+                    return;
+
+                var pos = tr.position;
+                pos.x = v.x;
+                pos.z = v.y;
+                tr.position = pos;
+            }, anim.ease, startDelay: startDelay, useUnscaledTime: true);
+
+            Tween.PositionY(tr, from.y, to.y, anim.duration, anim.dropEase,
+                startDelay: startDelay, useUnscaledTime: true);
         }
 
         private void ApplyUnitComponents(Entity unit, UnitConfig config)
