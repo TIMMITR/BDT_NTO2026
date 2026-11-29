@@ -22,6 +22,6 @@ MonoBehaviour:
     multiplier: 0
     defence: 1
     moveSpeed: 0
-  posY: 0.3
+  posY: 0.2
   spellList: []
   spawnRotationY: 0

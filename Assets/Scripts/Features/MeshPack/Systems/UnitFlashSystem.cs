@@ -38,7 +38,7 @@ namespace Features.MeshPack.Systems
         {
             foreach (var evt in _healthChangedEvent.publishedChanges)
             {
-                if (evt.delta == 0 || !_unitMaterialsStash.Has(evt.entity))
+                if (evt.delta == 0 || World.IsDisposed(evt.entity) || !_unitMaterialsStash.Has(evt.entity))
                     continue;
 
                 _flashStash.Set(evt.entity, new UnitFlashComponent

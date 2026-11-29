@@ -74,15 +74,15 @@ namespace Configs
     [Serializable]
     public class SpawnAnimationData
     {
-        public Vector2 playerFlyDirection = new(0f, -1f); // базовое направление прилёта юнитов игрока (XZ)
-        public Vector2 enemyFlyDirection = new(0f, 1f); // базовое направление прилёта юнитов колдуна (XZ)
-        [Range(0f, 180f)] public float directionSpread = 180f; // случайный разброс угла прилёта (±); 180 — со всего круга
-        public float distance = 0.8f; // горизонтальный сдвиг точки старта от клетки
-        public float height = 3f; // высота, с которой юнит падает на клетку
+        public Vector2 playerFlyDirection = new(0f, -1f);
+        public Vector2 enemyFlyDirection = new(0f, 1f);
+        [Range(0f, 180f)] public float directionSpread = 180f;
+        public float distance = 0.8f;
+        public float height = 3f;
         [Min(0.01f)] public float duration = 0.6f;
-        public float staggerDelay = 0.06f; // задержка между юнитами в одной пачке
-        public Ease ease = Ease.OutCubic; // плавность горизонтального движения
-        public Ease dropEase = Ease.InQuad; // плавность падения по вертикали (InQuad — разгон вниз)
+        public float staggerDelay = 0.06f;
+        public Ease ease = Ease.OutCubic;
+        public Ease dropEase = Ease.InQuad;
     }
 
     [Serializable]

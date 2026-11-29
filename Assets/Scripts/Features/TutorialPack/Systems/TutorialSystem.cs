@@ -290,7 +290,7 @@ namespace Features.TutorialPack.Systems
 
                 case TutorialSignal.EnemyHit:
                     foreach (var e in _healthEvent.publishedChanges)
-                        if (e.delta < 0 && _unitStash.Has(e.entity) && _unitStash.Get(e.entity).teamSide == TeamSide.Enemy)
+                        if (e.delta < 0 && !World.IsDisposed(e.entity) && _unitStash.Has(e.entity) && _unitStash.Get(e.entity).teamSide == TeamSide.Enemy)
                             return true;
                     
                     return false;
