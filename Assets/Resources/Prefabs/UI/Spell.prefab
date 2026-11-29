@@ -35,7 +35,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.4, y: -7.4}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 135, y: 135}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8699024504671108783
@@ -173,6 +173,9 @@ MonoBehaviour:
   pickButton: {fileID: 4816865275017812992}
   icon: {fileID: 2523739825357833994}
   hoverDelay: 0.5
+  selectedScale: 1.5
+  animationDuration: 0.25
+  usedAlpha: 0.5
 --- !u!1 &8337233916966705912
 GameObject:
   m_ObjectHideFlags: 0
