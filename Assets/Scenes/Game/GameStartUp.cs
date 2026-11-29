@@ -20,6 +20,7 @@ using Features.ItemsPack.Virete;
 using Features.KnockbackPack.Systems;
 using Features.LifetimePack.Systems;
 using Features.ManaPack;
+using Features.MeshPack.Systems;
 using Features.OverlayPack.Systems;
 using Features.PlayerPack.Systems;
 using Features.QuickTalkPack.Systems;
@@ -97,6 +98,7 @@ namespace Scenes.Game
             _updateGroup.AddSystem(new ProjectileSystem());
             _updateGroup.AddSystem(new AttackSystem());
             _updateGroup.AddSystem(new UnitAnimationSystem());
+            _updateGroup.AddSystem(new UnitFlashSystem(globalContext.worldSettings));
             
             // Блок "контрольных точек"
             
@@ -104,6 +106,7 @@ namespace Scenes.Game
             _updateGroup.AddSystem(new CaptureControlPointSystem());
             _updateGroup.AddSystem(new ActivateControlPointSystem());
             _updateGroup.AddSystem(new ClearControlPointSystem());
+            _updateGroup.AddSystem(new ControlPointTintSystem(globalContext.worldSettings));
             
             // Блок "весов"
 

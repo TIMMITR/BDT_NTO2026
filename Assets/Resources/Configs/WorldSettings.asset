@@ -41,6 +41,12 @@ MonoBehaviour:
     pathColor: {r: 0, g: 1, b: 0.973691, a: 0.5647059}
     attackColor: {r: 0.69182384, g: 0.036984242, b: 0.036984242, a: 0.6666667}
     rangeColor: {r: 0, g: 0.35031843, b: 1, a: 0.54509807}
+  unitHitColor: {r: 0.93710685, g: 0.032415535, b: 0.032415535, a: 1}
+  unitHealColor: {r: 0.054863155, g: 0.91823894, b: 0.054863155, a: 1}
+  unitFlashDuration: 0.15
+  controlPointFreeColor: {r: 0.59748423, g: 0.5956053, b: 0.5956053, a: 1}
+  controlPointPlayerColor: {r: 0.014437626, g: 0.91823894, b: 0.014437626, a: 1}
+  controlPointEnemyColor: {r: 0.91823894, g: 0.014437626, b: 0.014437626, a: 1}
   cardsManaCost: 2
   hourglassManaCost: 4
   vireteManaCost: 6

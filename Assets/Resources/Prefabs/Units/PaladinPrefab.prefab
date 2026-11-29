@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 356685904812703769}
+  - component: {fileID: 8130774174134418982}
   m_Layer: 0
   m_Name: PaladinPrefab
   m_TagString: Untagged
@@ -32,6 +33,20 @@ Transform:
   - {fileID: 1513962684077246617}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8130774174134418982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3427180298912217044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 253191eadc4fbb64aa2207360dde512b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  renderers:
+  - {fileID: 380978402288530422}
 --- !u!1001 &1335339792143118194
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -109,6 +124,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 78bd93d14d513e940b2dd07e954ad2d8, type: 3}
+--- !u!23 &380978402288530422 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 78bd93d14d513e940b2dd07e954ad2d8, type: 3}
+  m_PrefabInstance: {fileID: 1335339792143118194}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1513962684077246617 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 78bd93d14d513e940b2dd07e954ad2d8, type: 3}

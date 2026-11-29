@@ -4,6 +4,8 @@ using Features.GridPack;
 using Features.GridPack.Components;
 using Features.HealthPack;
 using Features.MeshPack;
+using Features.MeshPack.Components;
+using Features.MeshPack.Views;
 using Features.SpeedPack;
 using Features.SpellPack.Components;
 using Features.TransformPack;
@@ -30,6 +32,7 @@ namespace Features.UnitPack.Systems
         private Stash<CellTileComponent> _tileStash;
         private Stash<CellPositionComponent> _positionStash;
         private Stash<MeshRendererComponent> _meshRendererStash;
+        private Stash<UnitMaterialsComponent> _unitMaterialsStash;
         
         private Stash<HealthComponent> _healthStash;
         private Stash<DefenceComponent> _defenceStash;
@@ -49,6 +52,7 @@ namespace Features.UnitPack.Systems
             _tileStash = World.GetStash<CellTileComponent>();
             _positionStash = World.GetStash<CellPositionComponent>();
             _meshRendererStash = World.GetStash<MeshRendererComponent>();
+            _unitMaterialsStash = World.GetStash<UnitMaterialsComponent>();
             
             _healthStash = World.GetStash<HealthComponent>();
             _defenceStash = World.GetStash<DefenceComponent>();
@@ -88,6 +92,10 @@ namespace Features.UnitPack.Systems
                 var mr = unitObj.GetComponent<MeshRenderer>();
                 
                 _meshRendererStash.Add(newUnit, new MeshRendererComponent { value = mr });
+
+                var materialsView = unitObj.GetComponentInChildren<UnitMaterialsView>();
+                if (materialsView != null)
+                    _unitMaterialsStash.Add(newUnit, new UnitMaterialsComponent { view = materialsView });
                 _transformStash.Add(newUnit, new TransformComponent { value = unitObj.transform });
 
                 var spells = unitConfig.SpellList;

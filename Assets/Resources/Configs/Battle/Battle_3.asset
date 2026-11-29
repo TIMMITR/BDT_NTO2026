@@ -10,27 +10,37 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 20c9569e8c5c9294a969bd8f09829ba4, type: 3}
-  m_Name: Battle_1 3
+  m_Name: Battle_3
   m_EditorClassIdentifier: 
   enemyConfig: {fileID: 11400000, guid: 3d08ca17db142434ea337db3ba237a4b, type: 2}
   units:
-  - q: -1
-    r: -4
+  - q: 0
+    r: -3
     moveCost: 1
     blocked: 0
     unitConfig: {fileID: 11400000, guid: e1f8e0a1d217b9645920d797d8ed1f66, type: 2}
-  - q: 1
-    r: -5
+  - q: 0
+    r: -4
     moveCost: 1
     blocked: 0
     unitConfig: {fileID: 11400000, guid: 6c195a114e37aa34ca6db95b2d78be66, type: 2}
-  - q: -3
+  - q: -5
+    r: 0
+    moveCost: 1
+    blocked: 0
+    unitConfig: {fileID: 11400000, guid: 3bddafe26b13a444f92c91c32f4bc2c8, type: 2}
+  - q: 5
+    r: -5
+    moveCost: 1
+    blocked: 0
+    unitConfig: {fileID: 11400000, guid: 3bddafe26b13a444f92c91c32f4bc2c8, type: 2}
+  - q: -5
     r: 5
     moveCost: 1
     blocked: 0
     unitConfig: {fileID: 11400000, guid: 3bddafe26b13a444f92c91c32f4bc2c8, type: 2}
-  - q: -1
-    r: 4
+  - q: -4
+    r: 5
     moveCost: 1
     blocked: 0
     unitConfig: {fileID: 11400000, guid: 3bddafe26b13a444f92c91c32f4bc2c8, type: 2}
@@ -49,18 +59,38 @@ MonoBehaviour:
     moveCost: 1
     blocked: 0
     unitConfig: {fileID: 11400000, guid: 3bddafe26b13a444f92c91c32f4bc2c8, type: 2}
-  - q: 1
-    r: 3
+  - q: -1
+    r: 1
     moveCost: 1
     blocked: 0
     unitConfig: {fileID: 11400000, guid: 3bddafe26b13a444f92c91c32f4bc2c8, type: 2}
-  - q: 3
-    r: 2
+  - q: 0
+    r: 0
+    moveCost: 1
+    blocked: 0
+    unitConfig: {fileID: 11400000, guid: 3bddafe26b13a444f92c91c32f4bc2c8, type: 2}
+  - q: 1
+    r: 0
+    moveCost: 1
+    blocked: 0
+    unitConfig: {fileID: 11400000, guid: 3bddafe26b13a444f92c91c32f4bc2c8, type: 2}
+  - q: 4
+    r: 1
+    moveCost: 1
+    blocked: 0
+    unitConfig: {fileID: 11400000, guid: 3bddafe26b13a444f92c91c32f4bc2c8, type: 2}
+  - q: 5
+    r: 0
     moveCost: 1
     blocked: 0
     unitConfig: {fileID: 11400000, guid: 3bddafe26b13a444f92c91c32f4bc2c8, type: 2}
   - q: -2
     r: 5
+    moveCost: 1
+    blocked: 0
+    unitConfig: {fileID: 11400000, guid: 2fe87d62f0add3e42996d44db5b37a1e, type: 2}
+  - q: 0
+    r: 4
     moveCost: 1
     blocked: 0
     unitConfig: {fileID: 11400000, guid: 2fe87d62f0add3e42996d44db5b37a1e, type: 2}
@@ -70,12 +100,16 @@ MonoBehaviour:
     blocked: 0
     unitConfig: {fileID: 11400000, guid: 2fe87d62f0add3e42996d44db5b37a1e, type: 2}
   controlpoints:
-  - q: -4
-    r: 4
+  - q: -5
+    r: 3
     config:
       prefab: {fileID: 9063286301332852021, guid: 29c316478a1a5a24aa80c22e8a5109b5, type: 3}
-  - q: 4
-    r: 0
+  - q: 5
+    r: -2
+    config:
+      prefab: {fileID: 9063286301332852021, guid: 29c316478a1a5a24aa80c22e8a5109b5, type: 3}
+  - q: 0
+    r: 3
     config:
       prefab: {fileID: 9063286301332852021, guid: 29c316478a1a5a24aa80c22e8a5109b5, type: 3}
   quickTalks:

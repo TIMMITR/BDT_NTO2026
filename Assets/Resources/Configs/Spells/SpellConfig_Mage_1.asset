@@ -19,7 +19,7 @@ MonoBehaviour:
     \u0435\u0441\u043B\u0438 \u043E\u043D\u0438 \u0441\u0442\u043E\u044F\u0442 \u0440\u044F\u0434\u043E\u043C."
   icon: {fileID: 21300000, guid: f31f89798a1d59344979c918672c13bd, type: 3}
   spellType: 0
-  damage: 6
+  damage: 5
   range: 2
   rangeType: 1
   areaRadius: 0
