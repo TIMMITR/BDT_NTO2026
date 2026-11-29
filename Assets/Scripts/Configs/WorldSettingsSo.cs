@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using PrimeTween;
 using UnityEngine;
 
 namespace Configs
@@ -30,8 +32,21 @@ namespace Configs
         public Vector2 bobbingSpeedModifier = new(0.85f, 1.15f);
         public bool randomizeBobbingPhase = true;
         
+        [Header("Unit Movement")]
+        public List<AnimationData> moveDataList = new() { new AnimationData() };
+
         [Header("Color")]
         public ColorData colorData;
+
+        [Header("Unit Flash")]
+        public Color unitHitColor = Color.red;
+        public Color unitHealColor = Color.green;
+        [Min(0.01f)] public float unitFlashDuration = 0.15f;
+
+        [Header("Control Point")]
+        public Color controlPointFreeColor = Color.gray;
+        public Color controlPointPlayerColor = Color.green;
+        public Color controlPointEnemyColor = Color.red;
 
         public int cardsManaCost = 2;
         public int hourglassManaCost = 4;
@@ -40,6 +55,17 @@ namespace Configs
         public int vireteHealing = 2;
         
         public float audioPitchVariation = 0.05f;
+    }
+
+    [Serializable]
+    public class AnimationData
+    {
+        [Min(0.01f)] public float moveDuration = 0.3f;
+        public float arcHeight = 1.5f;
+        public float rotateSpeed = 360f;
+        public Ease moveEase = Ease.InOutQuart;
+        public Ease rotateEase = Ease.InOutSine;
+        public Ease slideEase = Ease.OutQuad;
     }
 
     [Serializable]

@@ -23,16 +23,15 @@ namespace Features.ControlPointPack.Systems
         public World World { get; set; }
         
         private Filter _controlPointFilter;
-        private Filter _playerFilter;
-        private Filter _gridFilter;
         private Filter _battleFilter;
+
+        private Singletone<GridComponent> _grid;
         
         private Stash<BattleComponent> _battleStash;
-        private Stash<GridComponent> _gridStash;
-        private Stash<UnitComponent> _unitStash;
         private Stash<ControlPointComponent> _controlPointStash;
         private Stash<ControlPointActivatedTag> _controlPointActivatedTag;
         private Stash<CellTileComponent> _cellTileStash;
+        private Stash<UnitComponent> _unitStash;
 
         private Event<PhaseChangedEvent> _phaseChangedEvent;
         
@@ -47,11 +46,10 @@ namespace Features.ControlPointPack.Systems
                 .Build();
             
             _battleFilter = World.Filter.With<BattleComponent>().Build();
-            _playerFilter = World.Filter.With<PlayerTag>().Build();
-            _gridFilter = World.Filter.With<GridComponent>().Build();
+
+            _grid = new Singletone<GridComponent>(World);
             
             _battleStash = World.GetStash<BattleComponent>();
-            _gridStash = World.GetStash<GridComponent>();
             _unitStash = World.GetStash<UnitComponent>();
             _controlPointStash = World.GetStash<ControlPointComponent>();
             _controlPointActivatedTag = World.GetStash<ControlPointActivatedTag>();
@@ -89,10 +87,7 @@ namespace Features.ControlPointPack.Systems
                     }
                     else if (controlPointComp.teamSide == TeamSide.Enemy)
                     {
-                        var grid = _gridFilter.First();
-                        ref var gridComp = ref _gridStash.Get(grid);
-
-                        var spawnCoord = FindRelevantCell(gridComp, controlPointComp.cellCoord); // todo добавить возможность спавна на нескольких клетках
+                        var spawnCoord = FindRelevantCell(_grid.Comp, controlPointComp.cellCoord); // todo добавить возможность спавна на нескольких клетках
 
                         if (spawnCoord.HasValue)
                         {
@@ -108,15 +103,13 @@ namespace Features.ControlPointPack.Systems
 
         private CellCoord? FindRelevantCell(GridComponent gridComp, CellCoord from)
         {
-            foreach (var neighbour in HexMath.GetNeighbours(from))
-            {
-                if (!GridData.IsFreeCell(gridComp, _cellTileStash, neighbour))
-                    return null;
-                
-                return neighbour;
-            }
+            var freeCells = new List<CellCoord>();
             
-            return null;
+            foreach (var neighbour in HexMath.GetNeighbours(from))
+                if (GridData.IsFreeCell(gridComp, _cellTileStash, neighbour))
+                    freeCells.Add(neighbour);
+ 
+            return freeCells.Count > 0 ? freeCells[Random.Range(0, freeCells.Count)] : null;
         }
 
         public void Dispose()

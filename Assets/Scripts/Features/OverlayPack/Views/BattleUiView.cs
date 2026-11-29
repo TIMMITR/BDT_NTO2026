@@ -19,6 +19,23 @@ namespace Features.OverlayPack.Views
         {
             canvasUI.SetActive(active);
         }
+
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            if (canvasUI == null)
+                Debug.LogWarning($"{name}: не задан canvasUI", this);
+
+            if (unitsPanel == null)
+                Debug.LogWarning($"{name}: не задан unitsPanel", this);
+
+            if (spellPanel == null)
+                Debug.LogWarning($"{name}: не задан spellPanel", this);
+
+            if (unitHoverPanel == null)
+                Debug.LogWarning($"{name}: не задан unitHoverPanel", this);
+        }
+#endif
     }
 
     public struct BattleUiRequest : IRequestData

@@ -3,6 +3,7 @@ using Features.EnemyAIPack.Components;
 using Features.EnemyAIPack.Requests;
 using Global;
 using Scellecs.Morpeh;
+using UnityEngine;
 
 namespace Features.EnemyAIPack.Systems
 {
@@ -40,6 +41,8 @@ namespace Features.EnemyAIPack.Systems
                 var config = _battle.Comp.battlePlan.EnemyConfig;
 
                 _weights.Comp = new EnemyWeightsComponent(config);
+                Debug.Log($"Веса врагов сброшены из конфига: атака {config.AttackWeight}, " +
+                          $"захват {config.CaptureWeight}, защита {config.DefenceWeight}");
             }
             
             foreach (var request in _changeWeightRequest.Consume())
@@ -49,7 +52,11 @@ namespace Features.EnemyAIPack.Systems
                     ? weightsComp.increaseValues[request.type]  
                     : weightsComp.reduceValues[request.type];
                 
+                var oldWeight = weightsComp.weights[request.type];
                 weightsComp.weights[request.type] += request.changeWeightType == ChangeWeightType.Increase ? amount : -amount;
+
+                var direction = request.changeWeightType == ChangeWeightType.Increase ? "вырос" : "упал";
+                Debug.Log($"Вес «{request.type}» {direction} на {amount}: {oldWeight} -> {weightsComp.weights[request.type]}");
             }
         }
 

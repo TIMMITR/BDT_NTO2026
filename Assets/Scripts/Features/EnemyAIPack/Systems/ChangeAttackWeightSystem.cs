@@ -37,7 +37,7 @@ namespace Features.EnemyAIPack.Systems
                 if (unitComp.teamSide != TeamSide.Player) 
                     continue;
                 
-                _changeWeightRequest.Publish(new ChangeWeightRequest(EnemyAIAction.Attack, ChangeWeightType.Increase));
+                _changeWeightRequest.Publish(new ChangeWeightRequest(EnemyAIAction.Attack, ChangeWeightType.Increase), allowNextFrame: true);
             }
         }
         

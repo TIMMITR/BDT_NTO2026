@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Configs;
 using Features.CellSelectionPack.Components;
@@ -9,7 +10,9 @@ using Features.GridPack.Components;
 using Features.GridPack.Data;
 using Features.InputPack.Requests;
 using Features.SpeedPack;
+using Features.SpellPack.Components;
 using Features.StatePack.Components;
+using Features.TutorialPack.Components;
 using Features.UnitPack.Components;
 using Features.UnitPack.Requests;
 using Global;
@@ -24,6 +27,8 @@ namespace Features.CellSelectionPack.Systems
         private Singletone<TurnPhaseComponent> _turnPhase; // todo возможно не стоит так выносить
         private Singletone<GridComponent> _grid;
         private Singletone<PlayerSelectionTag> _selection;
+        private Singletone<UsedSpellsComponent> _usedSpells;
+        private Singletone<TutorialComponent> _tutorial;
 
         private Stash<ChosenCellComponent> _chosenCellStash;
         private Stash<SelectedUnitComponent> _selectedUnitStash;
@@ -32,6 +37,7 @@ namespace Features.CellSelectionPack.Systems
         private Stash<PlannedPathComponent> _plannedPathStash;
         private Stash<PlannedAttackComponent> _plannedAttackStash;
         private Stash<AttackDesireComponent> _attackDesireStash;
+        private Stash<SpellListComponent> _spellListStash;
 
         private Stash<BusyTag> _busyTag;
         private Stash<PlayerSelectionTag> _selectionTag;
@@ -47,6 +53,8 @@ namespace Features.CellSelectionPack.Systems
             _grid = new Singletone<GridComponent>(World);
             _selection = new Singletone<PlayerSelectionTag>(World);
             _turnPhase = new Singletone<TurnPhaseComponent>(World);
+            _usedSpells = new Singletone<UsedSpellsComponent>(World);
+            _tutorial = new Singletone<TutorialComponent>(World);
 
             _chosenCellStash = World.GetStash<ChosenCellComponent>();
             _selectedUnitStash = World.GetStash<SelectedUnitComponent>();
@@ -55,6 +63,7 @@ namespace Features.CellSelectionPack.Systems
             _plannedPathStash = World.GetStash<PlannedPathComponent>();
             _plannedAttackStash = World.GetStash<PlannedAttackComponent>();
             _attackDesireStash = World.GetStash<AttackDesireComponent>();
+            _spellListStash = World.GetStash<SpellListComponent>();
             
             _busyTag = World.GetStash<BusyTag>();
             _selectionTag = World.GetStash<PlayerSelectionTag>();
@@ -116,19 +125,22 @@ namespace Features.CellSelectionPack.Systems
         private void GiveOrder(Entity unit, CellCoord target)
         {
             var selection = _selection.Entity;
-            
-            if (_plannedAttackStash.Has(_selection.Entity))
+
+            var tutorialActive = _tutorial.Exists;
+            var tutorial = tutorialActive ? _tutorial.Comp : default;
+
+            if (_plannedAttackStash.Has(selection) && (!tutorialActive || tutorial.allowAttack))
             {
                 var attack = _plannedAttackStash.Get(selection);
                 _attackDesireStash.Set(unit, new AttackDesireComponent(target, attack.spell));
             }
-            
+
             if (!_plannedPathStash.Has(selection))
                 return;
 
             var path = _plannedPathStash.Get(selection).path;
 
-            if (path.Count > 1)
+            if (path.Count > 1 && (!tutorialActive || tutorial.allowMove))
                 _moveUnitRequest.Publish(new MoveUnitRequest(unit, new List<CellCoord>(path)));
         }
 
@@ -137,7 +149,22 @@ namespace Features.CellSelectionPack.Systems
             GridData.TryGetUnit(_grid.Comp, _unitStash, cell, out unit, out var side)
             && side == TeamSide.Player
             && !_busyTag.Has(unit)
-            && _speedStash.Get(unit).currentSpeed > 0;
+            && CanAction(unit);
+
+        private bool CanAction(Entity unit)
+        {
+            if (_speedStash.Get(unit).currentSpeed > 0)
+                return true;
+
+            if (!_spellListStash.Has(unit))
+                return false;
+            
+            foreach (var spell in _spellListStash.Get(unit).spellList)
+                if (spell != null && !_usedSpells.Comp.usedSpells.Contains(spell))
+                    return true;
+            
+            return false;
+        }
 
         public void Dispose() { }
     }

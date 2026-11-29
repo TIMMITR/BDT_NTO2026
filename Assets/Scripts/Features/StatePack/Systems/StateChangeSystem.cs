@@ -1,6 +1,7 @@
 using Features.StatePack.Components;
 using Features.StatePack.Events;
 using Features.StatePack.Requests;
+using Features.TutorialPack.Components;
 using Global;
 using Scellecs.Morpeh;
 using UnityEngine;
@@ -12,7 +13,9 @@ namespace Features.StatePack.Systems
         public World World { get; set; }
         
         private Filter _turnPhaseFilter;
-        
+
+        private Singletone<TutorialComponent> _tutorial;
+
         private Stash<TurnPhaseComponent> _turnPhaseStash;
         
         private Request<StartPlayerTurnRequest> _startPlayerTurnRequest;
@@ -27,7 +30,9 @@ namespace Features.StatePack.Systems
         public void OnAwake()
         {
             _turnPhaseFilter = World.Filter.With<TurnPhaseComponent>().Build();
-            
+
+            _tutorial = new Singletone<TutorialComponent>(World);
+
             _turnPhaseStash = World.GetStash<TurnPhaseComponent>();
             
             _startPlayerTurnRequest = World.GetRequest<StartPlayerTurnRequest>();
@@ -61,7 +66,10 @@ namespace Features.StatePack.Systems
             {
                 if (turnPhaseComp.phase != TurnPhase.Player)
                     continue;
-                
+
+                if (_tutorial.Exists && !_tutorial.Comp.allowEndTurn)
+                    continue;
+
                 Debug.Log("Player phase ended");
                 
                 turnPhaseComp.phase = TurnPhase.None;

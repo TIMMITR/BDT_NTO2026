@@ -4,8 +4,6 @@ using Features.ControlPointPack.Components;
 using Features.ControlPointPack.Events;
 using Features.GridPack;
 using Features.GridPack.Components;
-using Features.GridPack.Data;
-using Features.PathFinderPack;
 using Features.StatePack.Components;
 using Features.StatePack.Events;
 using Features.UnitPack.Components;
@@ -14,7 +12,7 @@ using UnityEngine;
 
 namespace Features.ControlPointPack.Systems
 {
-    public class CaptureControlPointSystem : ISystem // todo надо добавить тег запрещающий заканчивать ход во время некоторых действия !!!!!!!!!!!
+    public class CaptureControlPointSystem : ISystem
     {
         public World World { get; set; }
 
@@ -69,12 +67,25 @@ namespace Features.ControlPointPack.Systems
                         else if (side == TeamSide.Enemy)
                             hasEnemy = true;
                     }
+
+                    TeamSide newSide;
                     
                     if (hasPlayer == hasEnemy)
+                    {
+                        if(!hasPlayer)
+                            continue;
+
+                        newSide = TeamSide.None;
+                    }
+                    else
+                    {
+                        newSide = hasPlayer ? TeamSide.Player : TeamSide.Enemy;newSide = hasPlayer ? TeamSide.Player : TeamSide.Enemy;
+                    }
+
+                    if (controlPointComp.teamSide == newSide)
                         continue;
 
-                    controlPointComp.teamSide = hasPlayer ? TeamSide.Player : TeamSide.Enemy;
-                    
+                    controlPointComp.teamSide = newSide;
                     _controlPointChangedEvent.NextFrame(new ControlPointChangedEvent(controlPoint));
                     Debug.Log($"Control point captured, coord: {coord}.");
                 }

@@ -3,6 +3,7 @@ using Features.InputPack.Requests;
 using Features.RaycastPack;
 using Features.ScenePack;
 using Scellecs.Morpeh;
+using UnityEngine;
 
 namespace Features.ButtonsPack
 {
@@ -34,7 +35,10 @@ namespace Features.ButtonsPack
             foreach (var _ in _lmbStartRequest.publishedChanges)
             {
                 ref var raycastComponent = ref _raycastStash.Get(_filter.First());
-                if (!raycastComponent.hasHit) return;
+                
+                if (!raycastComponent.hasHit) 
+                    continue;
+                
                 var buttonView = raycastComponent.hitCollider.gameObject.GetComponent<ButtonView>();
                 if (buttonView != null)
                 {
@@ -47,11 +51,7 @@ namespace Features.ButtonsPack
                             });
                             break;
                         case ButtonType.Exit:
-#if UNITY_EDITOR
-                            UnityEditor.EditorApplication.isPlaying = false;
-#else
-                        Application.Quit();
-#endif
+                            Application.Quit();
                             break;
                         case ButtonType.Setting:
                             break;

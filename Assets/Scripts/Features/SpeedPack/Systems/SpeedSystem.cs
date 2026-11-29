@@ -1,5 +1,6 @@
 using Features.SpeedPack.Requests;
 using Scellecs.Morpeh;
+using UnityEngine;
 
 namespace Features.SpeedPack.Systems
 {
@@ -29,8 +30,8 @@ namespace Features.SpeedPack.Systems
                 if (!_speedStash.Has(request.entity)) continue;
 
                 ref var speedComponent = ref _speedStash.Get(request.entity);
-                var newAmount = speedComponent.currentSpeed - request.amount;
-                var delta = speedComponent.currentSpeed - newAmount;
+                var newAmount = Mathf.Clamp(speedComponent.currentSpeed + request.amount,0 , speedComponent.maxSpeed);
+                var delta = newAmount - speedComponent.currentSpeed;
 
                 speedComponent.currentSpeed = newAmount;
 

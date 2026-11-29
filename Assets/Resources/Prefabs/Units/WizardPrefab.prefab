@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2652209106861382350}
+  - component: {fileID: 290208709334068838}
   m_Layer: 0
   m_Name: WizardPrefab
   m_TagString: Untagged
@@ -32,6 +33,20 @@ Transform:
   - {fileID: 2745766611610402822}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &290208709334068838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7254909309299036303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 253191eadc4fbb64aa2207360dde512b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  renderers:
+  - {fileID: 3914121701829737321}
 --- !u!1001 &2418526814861780973
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -112,5 +127,10 @@ PrefabInstance:
 --- !u!4 &2745766611610402822 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 547ef5d8521ee8f49bdb04ba0607dbda, type: 3}
+  m_PrefabInstance: {fileID: 2418526814861780973}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &3914121701829737321 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 547ef5d8521ee8f49bdb04ba0607dbda, type: 3}
   m_PrefabInstance: {fileID: 2418526814861780973}
   m_PrefabAsset: {fileID: 0}

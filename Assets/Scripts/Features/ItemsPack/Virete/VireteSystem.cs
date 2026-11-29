@@ -7,9 +7,11 @@ using Features.QuickTalkPack.Data;
 using Features.QuickTalkPack.Events;
 using Features.RaycastPack;
 using Features.StatePack.Components;
+using Features.TutorialPack.Components;
 using Features.UnitPack.Components;
 using Global;
 using Scellecs.Morpeh;
+using UnityEngine;
 
 namespace Features.ItemsPack.Virete
 {
@@ -27,6 +29,7 @@ namespace Features.ItemsPack.Virete
         private Stash<ManaComponent> _manaStash;
 
         private Singletone<TurnPhaseComponent> _turnPhase;
+        private Singletone<TutorialComponent> _tutorial;
         
         private Request<ManaChangeRequest> _manaChangeRequest;
         private Request<HealthChangeRequest> _healthChangeRequest;
@@ -55,6 +58,7 @@ namespace Features.ItemsPack.Virete
             _healthStash = World.GetStash<HealthComponent>();
 
             _turnPhase = new Singletone<TurnPhaseComponent>(World);
+            _tutorial = new Singletone<TutorialComponent>(World);
             
             _manaChangeRequest = World.GetRequest<ManaChangeRequest>();
             _healthChangeRequest = World.GetRequest<HealthChangeRequest>();
@@ -69,6 +73,7 @@ namespace Features.ItemsPack.Virete
             foreach (var _ in _lmbStartEvent.publishedChanges)
             {
                 if (_turnPhase.Comp.phase != TurnPhase.Player) continue;
+                if (_tutorial.Exists && !_tutorial.Comp.allowItems) continue;
                 if (_raycastFilter.IsEmpty() && _unitsFilter.IsEmpty()) return;
                 ref var raycastComponent = ref _raycastStash.Get(_raycastFilter.First());
                 if (!raycastComponent.hasHit) continue;
@@ -77,17 +82,17 @@ namespace Features.ItemsPack.Virete
                 
                 ref var manaComp = ref _manaStash.Get(_manaFilter.First());
                 
-                // if (manaComp.currentMana < _worldSettings.vireteManaCost)
-                // {
-                //     // todo сделать какой-то сигнал
-                //     Debug.Log("Недостаточно маны");
-                //     continue;
-                // }
+                if (manaComp.currentMana < _worldSettings.vireteManaCost)
+                {
+                    // todo сделать какой-то сигнал
+                    Debug.Log("Недостаточно маны");
+                    continue;
+                }
                 
-                // _manaChangeRequest.Publish(new ManaChangeRequest
-                // {
-                //     amount = -_worldSettings.vireteManaCost
-                // });
+                _manaChangeRequest.Publish(new ManaChangeRequest
+                {
+                    amount = -_worldSettings.vireteManaCost
+                });
                 
                 // todo логика выбор и Quick talk
                 int health = 0;

@@ -1,5 +1,6 @@
 using Features.AudioPack.Systems;
 using Features.BattlePack.Systems;
+using Features.BuffPack.Systems;
 using Features.BusyPack;
 using Features.CameraPack.Systems;
 using Features.CellSelectionPack.Systems;
@@ -19,6 +20,7 @@ using Features.ItemsPack.Virete;
 using Features.KnockbackPack.Systems;
 using Features.LifetimePack.Systems;
 using Features.ManaPack;
+using Features.MeshPack.Systems;
 using Features.OverlayPack.Systems;
 using Features.PlayerPack.Systems;
 using Features.QuickTalkPack.Systems;
@@ -29,7 +31,9 @@ using Features.SpellPack.Systems;
 using Features.StatePack.Systems;
 using Features.TargetPack;
 using Features.TutorialPack;
+using Features.TutorialPack.Systems;
 using Features.UnitPack.Systems;
+using Features.WarlockPack.Systems;
 using Scellecs.Morpeh;
 using UnityEngine;
 
@@ -75,7 +79,7 @@ namespace Scenes.Game
             
             _updateGroup.AddSystem(new CameraTargetMoveSystem(
                 gameContext.cameraCorridorStart,
-                gameContext.cameraCorridorEnd));
+                gameContext.cameraCorridorEnd));    
             _updateGroup.AddSystem(new BattleSystem(gameContext.gamePlan));
 
             // Блок выбора клетки и подсветки
@@ -94,6 +98,7 @@ namespace Scenes.Game
             _updateGroup.AddSystem(new ProjectileSystem());
             _updateGroup.AddSystem(new AttackSystem());
             _updateGroup.AddSystem(new UnitAnimationSystem());
+            _updateGroup.AddSystem(new UnitFlashSystem(globalContext.worldSettings));
             
             // Блок "контрольных точек"
             
@@ -101,25 +106,38 @@ namespace Scenes.Game
             _updateGroup.AddSystem(new CaptureControlPointSystem());
             _updateGroup.AddSystem(new ActivateControlPointSystem());
             _updateGroup.AddSystem(new ClearControlPointSystem());
+            _updateGroup.AddSystem(new ControlPointTintSystem(globalContext.worldSettings));
             
             // Блок "весов"
 
             _updateGroup.AddSystem(new EnemyWeightsSystem());
             _updateGroup.AddSystem(new ChangeDefenceWeightSystem());
             _updateGroup.AddSystem(new ChangeAttackWeightSystem());
+            _updateGroup.AddSystem(new ChangeCaptureWeightSystem());
 
             _updateGroup.AddSystem(new TutorialSystem(_playerInputActions, gameContext.tutorialSteps));
             _updateGroup.AddSystem(new BusyTagSystem());
             
-            _updateGroup.AddSystem(new CardsSystem(globalContext.cardsConfig,
-                globalContext.worldSettings));
+            _updateGroup.AddSystem(new CardsSystem(globalContext.cardsConfig));
             _updateGroup.AddSystem(new VireteSystem(globalContext.worldSettings));
             _updateGroup.AddSystem(new HourglassSystem(globalContext.worldSettings));
             _updateGroup.AddSystem(new UnitSpawnSystem());
-            _updateGroup.AddSystem(new ChangeAnimationDataSystem(gameContext.moveDataList));
+            _updateGroup.AddSystem(new ChangeAnimationDataSystem(globalContext.worldSettings.moveDataList));
             _updateGroup.AddSystem(new PlayerPositionStateSystem());
 
+            // Блок колдуна
             
+            _updateGroup.AddSystem(new WarlockArmorSystem());
+            _updateGroup.AddSystem(new WarlockSpawnSystem());
+            _updateGroup.AddSystem(new WarlockEmpowerSystem());
+            _updateGroup.AddSystem(new WarlockCaptureSystem());
+            
+            // Блок баффов
+            
+            _updateGroup.AddSystem(new BuffApplySystem());
+            _updateGroup.AddSystem(new BuffExpireSystem());
+
+            _updateGroup.AddSystem(new SpellUsageSystem());
 
             _updateGroup.AddSystem(new KnockbackSystem());
             _updateGroup.AddSystem(new LifetimeSystem());

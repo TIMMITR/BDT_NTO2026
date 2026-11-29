@@ -105,6 +105,12 @@ namespace Features.EnemyAIPack.Systems
  
             var unit = _units[_currentIndex];
 
+            if (World.IsDisposed(unit))
+            {
+                _currentIndex++;
+                return;
+            }
+
             if (_skipTagStash.Has(unit))
             {
                 _skipTagStash.Remove(unit);
@@ -142,14 +148,23 @@ namespace Features.EnemyAIPack.Systems
                     chosen = pair.Key;
                 }
             }
- 
-            if (chosen == null)
-                return;
+
+            var unitName = _unitStash.Get(unit).characterName;
+
+            Debug.Log($"{unitName} думает. Веса: атака {weights[EnemyAIAction.Attack]}, " +
+                      $"захват {weights[EnemyAIAction.Capture]}, защита {weights[EnemyAIAction.Defence]}. Выбрал: {chosen}");
 
             var strategy = _strategies[chosen.Value];
 
             if (strategy.TryExecute(_context))
+            {
                 _changeWeightRequest.Publish(new ChangeWeightRequest(chosen.Value, ChangeWeightType.Decrease), allowNextFrame: true);
+                Debug.Log($"{unitName}: {chosen} — выполнил успешно");
+            }
+            else
+            {
+                Debug.Log($"{unitName}: {chosen} — не получилось");
+            }
         }
         
         private void BeginPhase()

@@ -29,6 +29,7 @@ namespace Features.GridPack
             CellCoord to)
         {
             grid.takenCells.Remove(from);
+            tiles.Get(grid.cells[from]).blocked = false;
  
             grid.takenCells[to] = unit;
  

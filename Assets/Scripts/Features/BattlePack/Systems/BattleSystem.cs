@@ -1,7 +1,9 @@
 using Features.ControlPointPack.Requests;
 using Features.GamePack;
+using Features.GridPack.Components;
 using Features.GridPack.Data;
 using Features.UnitPack.Requests;
+using Global;
 using Scellecs.Morpeh;
 
 namespace Features.BattlePack.Systems
@@ -12,7 +14,10 @@ namespace Features.BattlePack.Systems
 
         private Filter _battleFilter;
         
+        private Singletone<GridComponent> _grid;
+        
         private Stash<BattleComponent> _battleStash;
+        private Stash<CellTileComponent> _tileStash;
         
         private Request<BattleRequest> _battleRequest; 
         private Request<UnitSpawnRequest> _unitSpawnRequest;
@@ -31,7 +36,10 @@ namespace Features.BattlePack.Systems
         {
             _battleFilter = World.Filter.With<BattleComponent>().Build();
             
+            _grid = new Singletone<GridComponent>(World);
+            
             _battleStash = World.GetStash<BattleComponent>();
+            _tileStash = World.GetStash<CellTileComponent>();
             
             _battleRequest = World.GetRequest<BattleRequest>();
             _unitSpawnRequest =  World.GetRequest<UnitSpawnRequest>();
@@ -52,9 +60,13 @@ namespace Features.BattlePack.Systems
                 var battle = _battleFilter.First();
                 var newBattle = _gamePlan.BattleSets[request.id];
                 var plan = newBattle.battlePlan;
-                var story = newBattle.storyTalkAfterBattle;
+                var afterStory = newBattle.storyTalkAfterBattle;
+                var defeatStory = newBattle.storyTalkAfterDefeat;
+                var warlockData = plan.EnemyConfig.warlockInteract;
                 
-                _battleStash.Set(battle, new BattleComponent(plan, story, request.id));
+                _battleStash.Set(battle, new BattleComponent(plan, defeatStory, afterStory, warlockData, request.id));
+                
+                ClearGrid();
                 
                 foreach (var tile in plan.Units)
                 {
@@ -90,13 +102,23 @@ namespace Features.BattlePack.Systems
             }
         }
 
+        private void ClearGrid()
+        {
+            _grid.Comp.takenCells.Clear();
+
+            foreach (var tileEntity in _grid.Comp.cells.Values)
+                _tileStash.Get(tileEntity).blocked = false;
+        }
+
         private void StartFirstBattle()
         {
             var battle = _gamePlan.BattleSets[0];
             var plan = battle.battlePlan;
-            var story = battle.storyTalkAfterBattle;
+            var afterStory = battle.storyTalkAfterBattle;
+            var defeatStory = battle.storyTalkAfterDefeat;
+            var warlockData = plan.EnemyConfig.warlockInteract;
             
-            _battleStash.Add(World.CreateEntity(), new BattleComponent(plan, story, 0));
+            _battleStash.Add(World.CreateEntity(), new BattleComponent(plan, defeatStory, afterStory, warlockData, 0));
             _battleRequest.Publish(new BattleRequest{id = 0}, allowNextFrame: true);
         }
 
