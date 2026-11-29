@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Configs;
 using Features.CellSelectionPack.Components;
@@ -9,6 +10,7 @@ using Features.GridPack.Components;
 using Features.GridPack.Data;
 using Features.InputPack.Requests;
 using Features.SpeedPack;
+using Features.SpellPack.Components;
 using Features.StatePack.Components;
 using Features.UnitPack.Components;
 using Features.UnitPack.Requests;
@@ -24,6 +26,7 @@ namespace Features.CellSelectionPack.Systems
         private Singletone<TurnPhaseComponent> _turnPhase; // todo возможно не стоит так выносить
         private Singletone<GridComponent> _grid;
         private Singletone<PlayerSelectionTag> _selection;
+        private Singletone<UsedSpellsComponent> _usedSpells;
 
         private Stash<ChosenCellComponent> _chosenCellStash;
         private Stash<SelectedUnitComponent> _selectedUnitStash;
@@ -32,6 +35,7 @@ namespace Features.CellSelectionPack.Systems
         private Stash<PlannedPathComponent> _plannedPathStash;
         private Stash<PlannedAttackComponent> _plannedAttackStash;
         private Stash<AttackDesireComponent> _attackDesireStash;
+        private Stash<SpellListComponent> _spellListStash;
 
         private Stash<BusyTag> _busyTag;
         private Stash<PlayerSelectionTag> _selectionTag;
@@ -55,6 +59,7 @@ namespace Features.CellSelectionPack.Systems
             _plannedPathStash = World.GetStash<PlannedPathComponent>();
             _plannedAttackStash = World.GetStash<PlannedAttackComponent>();
             _attackDesireStash = World.GetStash<AttackDesireComponent>();
+            _spellListStash = World.GetStash<SpellListComponent>();
             
             _busyTag = World.GetStash<BusyTag>();
             _selectionTag = World.GetStash<PlayerSelectionTag>();
@@ -137,7 +142,22 @@ namespace Features.CellSelectionPack.Systems
             GridData.TryGetUnit(_grid.Comp, _unitStash, cell, out unit, out var side)
             && side == TeamSide.Player
             && !_busyTag.Has(unit)
-            && _speedStash.Get(unit).currentSpeed > 0;
+            && CanAction(unit);
+
+        private bool CanAction(Entity unit)
+        {
+            if (_speedStash.Get(unit).currentSpeed > 0)
+                return true;
+
+            if (!_spellListStash.Has(unit))
+                return false;
+            
+            foreach (var spell in _spellListStash.Get(unit).spellList)
+                if (spell != null && !_usedSpells.Comp.usedSpells.Contains(spell))
+                    return true;
+            
+            return false;
+        }
 
         public void Dispose() { }
     }

@@ -1,12 +1,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using Configs;
+using Features.OverlayPack.Views;
 using Features.QuickTalkPack.Components;
 using Features.QuickTalkPack.Data;
 using Features.QuickTalkPack.Events;
 using Features.StoryTalkPack.Events;
 using Features.TypingPack.Components;
 using Features.TypingPack.Data;
+using Features.TypingPack.Events;
 using Features.TypingPack.Requests;
 using Scellecs.Morpeh;
 using UnityEngine;
@@ -24,14 +26,17 @@ namespace Features.QuickTalkPack.Systems
         private Stash<TypingComponent> _typingStash;
 
         private Request<TypingStartRequest> _typingStartRequest;
+        private Request<BattleUiRequest> _battleUIRequest;
 
         private Event<QuickTalkShownEvent> _shownEvent;
         private Event<StoryTalkStartEvent> _storyTalkStartedEvent;
         private Event<StoryTalkFinishEvent> _storyTalkFinishedEvent;
+        private Event<TypingEndEvent> _typingEndEvent;
 
         private readonly WorldSettingsSo _settings;
 
         private bool _storyTalkActive;
+        private bool _quickTalkPlaying;
 
         public QuickTalkQueueSystem(WorldSettingsSo settings)
         {
@@ -47,19 +52,31 @@ namespace Features.QuickTalkPack.Systems
             _typingStash = World.GetStash<TypingComponent>();
 
             _typingStartRequest = World.GetRequest<TypingStartRequest>();
+            _battleUIRequest = World.GetRequest<BattleUiRequest>();
 
             _shownEvent = World.GetEvent<QuickTalkShownEvent>();
             _storyTalkStartedEvent = World.GetEvent<StoryTalkStartEvent>();
             _storyTalkFinishedEvent = World.GetEvent<StoryTalkFinishEvent>();
+            _typingEndEvent = World.GetEvent<TypingEndEvent>();
         }
 
         public void OnUpdate(float deltaTime)
         {
             foreach (var _ in _storyTalkStartedEvent.publishedChanges)
+            {
                 _storyTalkActive = true;
+                _quickTalkPlaying = false;
+            }
 
             foreach (var _ in _storyTalkFinishedEvent.publishedChanges)
                 _storyTalkActive = false;
+
+            foreach (var _ in _typingEndEvent.publishedChanges)
+            {
+                if (!_quickTalkPlaying) continue;
+                _quickTalkPlaying = false;
+                _battleUIRequest.Publish(new BattleUiRequest { active = true });
+            }
 
             if (_queueFilter.IsEmpty()) return;
 
@@ -88,7 +105,7 @@ namespace Features.QuickTalkPack.Systems
                 queue.saidThisBattle.Add(best);
 
             _shownEvent.NextFrame(new QuickTalkShownEvent { set = best, line = line });
-            // todo чтобы battle UI снова включался
+            _quickTalkPlaying = true;
         }
 
         private static void TickCandidateTtl(in QuickTalkQueueComponent queue, float deltaTime)
