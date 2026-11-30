@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3978bd08116346029e24cf5e4abe4594, type: 3}
   m_Name: VHeal1
   m_EditorClassIdentifier: 
-  trigger: 9
+  trigger: 5
   pool:
   - speaker: 1
     text: "\u042F \u043F\u043E\u043C\u043E\u0433\u0443 \u0442\u0435\u0431\u0435!

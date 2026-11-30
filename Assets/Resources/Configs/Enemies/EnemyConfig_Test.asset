@@ -23,19 +23,21 @@ MonoBehaviour:
   defenceIncreaseValue: 2.5
   defenceRadius: 1
   warlockInteract:
-    hasBaseInteract: 0
-    baseHpMultiplier: 0
-    armorAmount: 0
-    baseBuffDuration: 0
-    armorTalk: {fileID: 0}
-    hasSpawnInteract: 0
-    spawnUnits: []
-    spawnTalk: {fileID: 0}
-    hasPowerInteract: 0
-    empowerDamage: 0
-    empowerHealth: 0
-    empowerTalk: {fileID: 0}
-    hasControlPointInteract: 0
-    capturedDamageBonus: 0
-    capturedBuffDuration: 0
-    capturedTalk: {fileID: 0}
+    hasBaseInteract: 1
+    baseHpMultiplier: 0.5
+    armorAmount: 2
+    baseBuffDuration: 2
+    armorTalk: {fileID: 11400000, guid: 5daa513aad0860e42bfef8a8b9c28bbe, type: 2}
+    hasSpawnInteract: 1
+    spawnUnits:
+    - {fileID: 11400000, guid: 3bddafe26b13a444f92c91c32f4bc2c8, type: 2}
+    - {fileID: 11400000, guid: 3bddafe26b13a444f92c91c32f4bc2c8, type: 2}
+    spawnTalk: {fileID: 11400000, guid: 49557b98eaed4c30b403df2c4efe56bd, type: 2}
+    hasPowerInteract: 1
+    empowerDamage: 1
+    empowerHealth: 2
+    empowerTalk: {fileID: 11400000, guid: c9728129b057c5d48896eb2f25c08441, type: 2}
+    hasControlPointInteract: 1
+    capturedDamageBonus: 1
+    capturedBuffDuration: 2
+    capturedTalk: {fileID: 11400000, guid: d19c26a099d3d7c4fb5a94fc8f867599, type: 2}

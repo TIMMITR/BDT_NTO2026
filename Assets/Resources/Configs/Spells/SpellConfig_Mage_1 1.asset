@@ -33,7 +33,7 @@ MonoBehaviour:
   nextSpell: {fileID: 0}
   nextSpellOrigin: 0
   nextSpellDelay: 0
-  projectilePrefab: {fileID: 0}
+  projectilePrefab: {fileID: 5568580209136403898, guid: f317f6673f619b24fbf9143172cb028b, type: 3}
   explosionPrefab: {fileID: 0}
   projectileSpeed: 0
   projectileHeight: 2

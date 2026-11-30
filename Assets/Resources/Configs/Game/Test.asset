@@ -18,10 +18,10 @@ MonoBehaviour:
     storyTalkAfterDefeat: {fileID: 11400000, guid: 48f5d4e563c1cf649856b33f4be6dfad, type: 2}
   - battlePlan: {fileID: 11400000, guid: a95ad061e2a16d548a22044d7e70df2b, type: 2}
     storyTalkAfterBattle: {fileID: 11400000, guid: c2112a3916bc9a14386a9d7778d32154, type: 2}
-    storyTalkAfterDefeat: {fileID: 11400000, guid: 48f5d4e563c1cf649856b33f4be6dfad, type: 2}
+    storyTalkAfterDefeat: {fileID: 11400000, guid: 0ba21e1b017c3f647a2ece5062dfda97, type: 2}
   - battlePlan: {fileID: 11400000, guid: da7301da318cb7d44bf62a0a34db8950, type: 2}
     storyTalkAfterBattle: {fileID: 11400000, guid: 65b64601d67ec99499c334edc39688b9, type: 2}
-    storyTalkAfterDefeat: {fileID: 11400000, guid: 48f5d4e563c1cf649856b33f4be6dfad, type: 2}
+    storyTalkAfterDefeat: {fileID: 11400000, guid: 49f9b1635cb352847926ce336306a018, type: 2}
   - battlePlan: {fileID: 11400000, guid: 974293cbccb7f5f48a3ef149b4a3a00c, type: 2}
     storyTalkAfterBattle: {fileID: 11400000, guid: af0c6e1ed454d104eb00b9455b586ffe, type: 2}
-    storyTalkAfterDefeat: {fileID: 11400000, guid: 48f5d4e563c1cf649856b33f4be6dfad, type: 2}
+    storyTalkAfterDefeat: {fileID: 11400000, guid: 3f899e9a10f31384e80b920ce5663b86, type: 2}

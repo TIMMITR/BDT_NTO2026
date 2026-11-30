@@ -22,6 +22,7 @@ MonoBehaviour:
   dialogueStayTime: 4
   quickTalkGlobalCooldownSeconds: 15
   quickTalkCandidateTtlSeconds: 5
+  vireteBoredIdleSeconds: 100
   rotationSpeedModifier: {x: 0.8, y: 1.25}
   randomInitialRotation: 1
   randomRotationDirection: 1
@@ -58,7 +59,7 @@ MonoBehaviour:
   controlPointFreeColor: {r: 0.59748423, g: 0.5956053, b: 0.5956053, a: 1}
   controlPointPlayerColor: {r: 0.014437626, g: 0.91823894, b: 0.014437626, a: 1}
   controlPointEnemyColor: {r: 0.91823894, g: 0.014437626, b: 0.014437626, a: 1}
-  cardsManaCost: 0
+  cardsManaCost: 3
   hourglassManaCost: 4
   vireteManaCost: 3
   vireteDamage: 2

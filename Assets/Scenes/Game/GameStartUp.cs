@@ -30,6 +30,7 @@ using Features.SpeedPack.Systems;
 using Features.SpellPack.Systems;
 using Features.StatePack.Systems;
 using Features.TargetPack;
+using Features.TriggerPack.Systems;
 using Features.TutorialPack;
 using Features.TutorialPack.Systems;
 using Features.UnitPack.Systems;
@@ -159,6 +160,8 @@ namespace Scenes.Game
             
             _updateGroup.AddSystem(new QuickTalkTriggerSystem(gameContext.gamePlan, globalContext.worldSettings));
             _updateGroup.AddSystem(new QuickTalkQueueSystem(globalContext.worldSettings));
+            _updateGroup.AddSystem(new QuickTalkRelaySystem());
+            _updateGroup.AddSystem(new VireteBoredSystem(globalContext.worldSettings));
             
             _updateGroup.AddSystem(new TypingSystem(globalContext.worldSettings));
             _updateGroup.AddSystem(new VireteEmotionSystem());

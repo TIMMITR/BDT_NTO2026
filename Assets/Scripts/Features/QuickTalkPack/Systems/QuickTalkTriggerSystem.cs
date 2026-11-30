@@ -75,19 +75,31 @@ namespace Features.QuickTalkPack.Systems
                 if (plan == null) continue;
 
                 foreach (var set in plan.QuickTalks)
-                {
-                    if (set.Trigger != evt.trigger) continue;
-                    if ((set.OncePerBattle || set.OncePerRun) && queue.saidThisBattle.Contains(set)) continue;
-                    if (queue.cooldowns.ContainsKey(set)) continue;
-                    if (IsAlreadyQueued(queue, set)) continue;
+                    TryEnqueue(ref queue, set, evt.trigger);
 
-                    queue.candidates.Add(new QuickTalkCandidate
-                    {
-                        set = set,
-                        ttlLeft = _settings.quickTalkCandidateTtlSeconds
-                    });
+                var warlock = _battleStash.Get(_battleFilter.First()).warlockData;
+                if (warlock != null)
+                {
+                    TryEnqueue(ref queue, warlock.armorTalk, evt.trigger);
+                    TryEnqueue(ref queue, warlock.spawnTalk, evt.trigger);
+                    TryEnqueue(ref queue, warlock.empowerTalk, evt.trigger);
+                    TryEnqueue(ref queue, warlock.capturedTalk, evt.trigger);
                 }
             }
+        }
+
+        private void TryEnqueue(ref QuickTalkQueueComponent queue, QuickTalkSet set, QuickTalkTrigger trigger)
+        {
+            if (set == null || set.Trigger != trigger) return;
+            if ((set.OncePerBattle || set.OncePerRun) && queue.saidThisBattle.Contains(set)) return;
+            if (queue.cooldowns.ContainsKey(set)) return;
+            if (IsAlreadyQueued(queue, set)) return;
+
+            queue.candidates.Add(new QuickTalkCandidate
+            {
+                set = set,
+                ttlLeft = _settings.quickTalkCandidateTtlSeconds
+            });
         }
 
         private void TickCooldowns(ref QuickTalkQueueComponent queue, float deltaTime)

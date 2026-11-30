@@ -23,6 +23,7 @@ namespace Configs
         public float dialogueStayTime = 3f;
         public float quickTalkGlobalCooldownSeconds = 15f;
         public float quickTalkCandidateTtlSeconds = 5f;
+        public float vireteBoredIdleSeconds = 45f;
 
         public Vector2 rotationSpeedModifier = new(0.8f, 1.25f);
         public bool randomInitialRotation = true;

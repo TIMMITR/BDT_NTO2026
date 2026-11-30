@@ -79,9 +79,13 @@ MonoBehaviour:
     config:
       prefab: {fileID: 9063286301332852021, guid: 29c316478a1a5a24aa80c22e8a5109b5, type: 3}
   quickTalks:
-  - {fileID: 11400000, guid: 0e8183d4d2d24b243aa05c6605c10947, type: 2}
+  - {fileID: 11400000, guid: 277eff7a274c47fe807249bcddd94bf9, type: 2}
   - {fileID: 11400000, guid: 9cfcca0f0e4ae1d2ba6757578d9869a7, type: 2}
   - {fileID: 11400000, guid: af4fdb53ca05788edb8803d0b45445d4, type: 2}
+  - {fileID: 11400000, guid: ea5869b135eb4b7fbc224f24e1fcb7d9, type: 2}
+  - {fileID: 11400000, guid: 0667e9aa969f4c8782d690a5da38929c, type: 2}
+  - {fileID: 11400000, guid: e3c6d58ffec9400885c1bf05f32bb021, type: 2}
+  - {fileID: 11400000, guid: 014ca44a4e9e40d68e43847b0d0c7142, type: 2}
   controlPointSpawnUnits:
   - {fileID: 11400000, guid: 3bddafe26b13a444f92c91c32f4bc2c8, type: 2}
   baseCoordQ: 0

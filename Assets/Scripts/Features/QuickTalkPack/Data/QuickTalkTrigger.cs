@@ -3,23 +3,16 @@ namespace Features.QuickTalkPack.Data
     public enum QuickTalkTrigger
     {
         BattleStarted,
-        RoundStarted,
         MultiKill,
         HeroDied,
         EnemyKilled,
         PointCaptured,
-        CrystalSpawned,
-        CrystalDestroyed,
-        Intervention,
         VireteHeal, // должен сказать что поможет и как поможет
-        VireteRevive,
         VireteDamage,
-        BattleWon,
-        BattleLost,
         VireteBored,
-        HpBaseLowUnitSpawn,
-        HpBaseLowPowerUp,
-        HpUnitLow,
-        PlayerPoints
+        HpBaseLowUnitSpawn,// когда у базы мало хп то спавн новых юнитов
+        HpBaseLowPowerUp, // когда у базы мало хп усиление юнитов
+        HpUnitLow, // когда у общее хп врагов опускатся ниже масимального / 2 то усиление юнитов
+        PlayerPoints // когда игрок захватил все точки - усиление врагов
     }
 }
