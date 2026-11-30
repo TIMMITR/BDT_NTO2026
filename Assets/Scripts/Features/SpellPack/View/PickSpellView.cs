@@ -22,6 +22,7 @@ namespace Features.SpellPack.View
 
         private CanvasGroup _canvasGroup;
         private Vector3 _idleScale;
+        private Vector2 _iconBaseSize;
         private Sequence _animation;
         private bool _isInitialized;
 
@@ -51,6 +52,7 @@ namespace Features.SpellPack.View
             {
                 icon.sprite = spell != null ? spell.Icon : null;
                 icon.enabled = icon.sprite != null;
+                icon.rectTransform.sizeDelta = _iconBaseSize * (spell != null ? spell.IconScale : 1f);
             }
 
             SetSelected(spell != null && selected);
@@ -115,6 +117,8 @@ namespace Features.SpellPack.View
                 return;
 
             _idleScale = transform.localScale;
+            if (icon != null)
+                _iconBaseSize = icon.rectTransform.sizeDelta;
             _canvasGroup = GetComponent<CanvasGroup>();
             if (_canvasGroup == null)
                 _canvasGroup = gameObject.AddComponent<CanvasGroup>();

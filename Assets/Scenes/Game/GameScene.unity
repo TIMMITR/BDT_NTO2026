@@ -4164,8 +4164,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.8499999, y: 0.9526022, z: 0.029999994}
-  m_Center: {x: -0.000000014901161, y: -0.00000019371507, z: -0.0000000027939673}
+  m_Size: {x: 0.8760254, y: 1.0005503, z: 0.032000042}
+  m_Center: {x: -0.00029060245, y: 0.00004950167, z: 0.016000025}
 --- !u!1001 &998092419
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6650,11 +6650,11 @@ MonoBehaviour:
     highlightTargetCell: 0
     freezeTime: 0
   - talk: {fileID: 11400000, guid: 300c9a49603f6a345b24409a046878dd, type: 2}
-    stopSignal: 1
+    stopSignal: 14
     spellIndex: 0
-    cellQ: 0
-    cellR: 0
-    highlightTargetCell: 0
+    cellQ: -1
+    cellR: 1
+    highlightTargetCell: 1
     freezeTime: 0
   - talk: {fileID: 11400000, guid: ef6f70bd23b00c34098ace4c53e00636, type: 2}
     stopSignal: 8
@@ -7566,7 +7566,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1755383991
 Transform:
   m_ObjectHideFlags: 0

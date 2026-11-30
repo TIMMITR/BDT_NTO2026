@@ -9,12 +9,20 @@ using Features.StoryTalkPack.Requests;
 using Features.UnitPack.Components;
 using Global;
 using Scellecs.Morpeh;
+using UnityEngine;
 
 namespace Features.BattlePack.Systems
 {
     public class BattleRestartSystem : ISystem
     {
         public World World { get; set; }
+
+        private readonly int _battleCount;
+
+        public BattleRestartSystem(int battleCount)
+        {
+            _battleCount = battleCount;
+        }
 
         private Filter _unitFilter;
         private Filter _controlPointFilter;
@@ -140,12 +148,19 @@ namespace Features.BattlePack.Systems
 
         private void EndTransition()
         {
+            var nextId = _isDefeat ? _battle.Comp.currentBattleId : _battle.Comp.currentBattleId + 1;
+
+            if (nextId >= _battleCount)
+            {
+                Application.Quit();
+                return;
+            }
+
             _deselectRequest.Publish(new DeselectUnitRequest(), allowNextFrame: true);
             _clearColorsRequest.Publish(new ClearColorsRequest(), allowNextFrame: true);
             _startPlayerTurnRequest.Publish(new StartPlayerTurnRequest(), allowNextFrame: true);
 
             _manaRequest.Publish(new ManaChangeRequest(-_mana.Comp.currentMana), allowNextFrame: true);
-            var nextId = _isDefeat ? _battle.Comp.currentBattleId : _battle.Comp.currentBattleId + 1;
 
             _battleRequest.Publish(new BattleRequest { id = nextId }, allowNextFrame: true);
 

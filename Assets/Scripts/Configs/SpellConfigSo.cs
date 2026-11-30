@@ -9,10 +9,12 @@ namespace Configs
         [SerializeField] private string displayName;
         [SerializeField, TextArea] private string description;
         [SerializeField] private Sprite icon;
+        [SerializeField] private float iconScale = 1f; // модификатор к размеру из префаба
 
         public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? name : displayName;
         public string Description => description;
         public Sprite Icon => icon;
+        public float IconScale => iconScale;
 
         [Header("General")]
         public SpellType spellType;

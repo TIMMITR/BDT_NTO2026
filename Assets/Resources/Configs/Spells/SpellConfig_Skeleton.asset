@@ -18,7 +18,7 @@ MonoBehaviour:
   spellType: 0
   damage: 2
   range: 1
-  rangeType: 1
+  rangeType: 0
   areaRadius: 0
   manaCost: 0
   ignoreArmor: 0

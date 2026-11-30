@@ -1,7 +1,7 @@
 using System;
 using Features.InputPack.Requests;
 using Features.RaycastPack;
-using Features.ScenePack;
+using Features.StoryPack.Requests;
 using Scellecs.Morpeh;
 using UnityEngine;
 
@@ -13,7 +13,7 @@ namespace Features.ButtonsPack
 
         private Filter _filter;
         private Stash<RaycastComponent> _raycastStash;
-        private Request<SceneRequest> _sceneRequest;
+        private Request<StoryPlayRequest> _storyRequest;
         
         private Event<LmbStartEvent> _lmbStartRequest;
         
@@ -26,7 +26,7 @@ namespace Features.ButtonsPack
         {
             _filter = World.Filter.With<RaycastComponent>().Build();
             _raycastStash = World.GetStash<RaycastComponent>();
-            _sceneRequest = World.GetRequest<SceneRequest>();
+            _storyRequest = World.GetRequest<StoryPlayRequest>();
             _lmbStartRequest = World.GetEvent<LmbStartEvent>();
         }
 
@@ -45,7 +45,7 @@ namespace Features.ButtonsPack
                     switch (buttonView.type)
                     {
                         case ButtonType.Start:
-                            _sceneRequest.Publish(new SceneRequest
+                            _storyRequest.Publish(new StoryPlayRequest
                             {
                                 sceneName = _gameSceneName
                             });

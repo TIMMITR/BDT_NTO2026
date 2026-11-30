@@ -172,7 +172,7 @@ namespace Scenes.Game
             _updateGroup.AddSystem(new BattleUiSystem(gameContext.battleUi));
             
             _updateGroup.AddSystem(new DeathTagsApplySystem());
-            _updateGroup.AddSystem(new BattleRestartSystem());
+            _updateGroup.AddSystem(new BattleRestartSystem(gameContext.gamePlan.BattleSets.Count));
             _updateGroup.AddSystem(new GridDeleteSystem());
             _updateGroup.AddSystem(new EntityDestroySystem());
                 

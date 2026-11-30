@@ -64,7 +64,7 @@ namespace Features.BattlePack.Systems
 
             foreach (var request in _battleRequest.Consume())
             {
-                if (request.id < 0 || request.id > _gamePlan.BattleSets.Count)
+                if (request.id < 0 || request.id >= _gamePlan.BattleSets.Count)
                     continue;
 
                 var battle = _battleFilter.First();
