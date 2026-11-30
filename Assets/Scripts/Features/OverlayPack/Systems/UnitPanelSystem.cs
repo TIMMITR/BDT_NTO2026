@@ -1,4 +1,5 @@
 using Configs;
+using Features.BattlePack;
 using Features.CellSelectionPack.Requests;
 using Features.HealthPack;
 using Features.OverlayPack.Views;
@@ -20,6 +21,7 @@ namespace Features.OverlayPack.Systems
         private Stash<DefenceComponent> _defenceStash;
         private Stash<SpeedComponent> _speedStash;
         private Request<SelectUnitRequest> _selectUnitRequest;
+        private Event<BattleEvent> _battleEvent;
 
         private Entity[] _units;
         private bool[] _occupiedSlots;
@@ -37,6 +39,7 @@ namespace Features.OverlayPack.Systems
             _defenceStash = World.GetStash<DefenceComponent>();
             _speedStash = World.GetStash<SpeedComponent>();
             _selectUnitRequest = World.GetRequest<SelectUnitRequest>();
+            _battleEvent = World.GetEvent<BattleEvent>();
 
             _units = new Entity[_view.Capacity];
             _occupiedSlots = new bool[_view.Capacity];
@@ -47,9 +50,28 @@ namespace Features.OverlayPack.Systems
 
         public void OnUpdate(float deltaTime)
         {
+            ResetOnBattleStart();
             RemoveDestroyedUnits();
             RegisterNewUnits();
             UpdateStats();
+        }
+
+        private void ResetOnBattleStart()
+        {
+            var reset = false;
+            foreach (var _ in _battleEvent.publishedChanges)
+                reset = true;
+
+            if (!reset)
+                return;
+
+            for (var i = 0; i < _units.Length; i++)
+            {
+                _units[i] = default;
+                _occupiedSlots[i] = false;
+            }
+
+            _view.ClearBindings();
         }
 
         private void UpdateStats()
@@ -87,7 +109,7 @@ namespace Features.OverlayPack.Systems
 
                 _units[i] = default;
                 _occupiedSlots[i] = false;
-                _view.SetBound(i, false);
+                _view.SetDead(i);
             }
         }
 
@@ -104,7 +126,7 @@ namespace Features.OverlayPack.Systems
 
                 _units[slot] = unit;
                 _occupiedSlots[slot] = true;
-                _view.SetBound(slot, true);
+                _view.SetAlive(slot);
             }
         }
 

@@ -2,6 +2,7 @@ using Features.CellSelectionPack.Components;
 using Features.CellSelectionPack.Tags;
 using Features.SpellPack.Components;
 using Features.SpellPack.Requests;
+using Features.StatePack.Components;
 using Features.TutorialPack.Components;
 using Global;
 using Scellecs.Morpeh;
@@ -15,6 +16,7 @@ namespace Features.SpellPack.Systems
         private Singletone<PlayerSelectionTag> _selection;
         private Singletone<UsedSpellsComponent> _usedSpells;
         private Singletone<TutorialComponent> _tutorial;
+        private Singletone<TurnPhaseComponent> _turnPhase;
         
         private Stash<SelectedUnitComponent> _selectedUnitStash;
         private Stash<SpellDataComponent> _spellStash;
@@ -27,6 +29,7 @@ namespace Features.SpellPack.Systems
             _selection = new Singletone<PlayerSelectionTag>(World);
             _usedSpells = new Singletone<UsedSpellsComponent>(World);
             _tutorial = new Singletone<TutorialComponent>(World);
+            _turnPhase = new Singletone<TurnPhaseComponent>(World);
             
             _spellStash = World.GetStash<SpellDataComponent>();
             _selectedUnitStash = World.GetStash<SelectedUnitComponent>();
@@ -39,6 +42,9 @@ namespace Features.SpellPack.Systems
         {
             foreach (var request in _spellChangeRequest.Consume())
             {
+                if (_turnPhase.Comp.phase != TurnPhase.Player)
+                    continue;
+
                 if (_tutorial.Exists && !_tutorial.Comp.allowSpellSelect)
                     continue;
 

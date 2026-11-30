@@ -28,7 +28,7 @@ namespace Features.EnemyAIPack.Systems
         {
             foreach (var evt in _healthChangedEvent.publishedChanges)
             {
-                if (!_baseTag.Has(evt.entity))
+                if (World.IsDisposed(evt.entity) || !_baseTag.Has(evt.entity))
                     continue;
                 
                 _changeWeightRequest.Publish(new ChangeWeightRequest(EnemyAIAction.Defence, ChangeWeightType.Increase), allowNextFrame: true);

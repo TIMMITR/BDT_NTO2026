@@ -15,6 +15,7 @@ namespace Features.SpellPack.Systems
         private readonly SpellPanelView _view;
 
         private Singletone<PlayerSelectionTag> _selection;
+        private Singletone<UsedSpellsComponent> _usedSpells;
         private Stash<SelectedUnitComponent> _selectedUnitStash;
         private Stash<SpellListComponent> _spellListStash;
         private Request<SpellChangeRequest> _spellChangeRequest;
@@ -22,6 +23,7 @@ namespace Features.SpellPack.Systems
         private Entity _boundUnit;
         private bool _hasBoundUnit;
         private int _selectedIndex = -1;
+        private int _usedCount = -1;
 
         public SpellPanelSystem(SpellPanelView view)
         {
@@ -31,6 +33,7 @@ namespace Features.SpellPack.Systems
         public void OnAwake()
         {
             _selection = new Singletone<PlayerSelectionTag>(World);
+            _usedSpells = new Singletone<UsedSpellsComponent>(World);
             _selectedUnitStash = World.GetStash<SelectedUnitComponent>();
             _spellListStash = World.GetStash<SpellListComponent>();
             _spellChangeRequest = World.GetRequest<SpellChangeRequest>();
@@ -55,13 +58,18 @@ namespace Features.SpellPack.Systems
             }
 
             var list = _spellListStash.Get(unit);
-            if (_hasBoundUnit && _boundUnit == unit && _selectedIndex == list.currentIndex)
+            var usedSpells = _usedSpells.Exists ? _usedSpells.Comp.usedSpells : null;
+            var usedCount = usedSpells?.Count ?? 0;
+
+            if (_hasBoundUnit && _boundUnit == unit && _selectedIndex == list.currentIndex
+                && _usedCount == usedCount)
                 return;
 
-            _view.Bind(list.spellList, list.currentIndex);
+            _view.Bind(list.spellList, list.currentIndex, usedSpells);
             _boundUnit = unit;
             _hasBoundUnit = true;
             _selectedIndex = list.currentIndex;
+            _usedCount = usedCount;
         }
 
         private void OnSpellClicked(int index)
@@ -78,6 +86,7 @@ namespace Features.SpellPack.Systems
             _boundUnit = default;
             _hasBoundUnit = false;
             _selectedIndex = -1;
+            _usedCount = -1;
         }
 
         public void Dispose()

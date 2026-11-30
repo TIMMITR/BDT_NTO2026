@@ -18,7 +18,9 @@ namespace Features.OverlayPack.Views
         [SerializeField] private float panelSlideDistance = 24f;
         [SerializeField] private float buttonSlideDistance = 14f;
         [SerializeField] private float collapsedWidth = 0.15f;
+        [SerializeField] private float dimmedAlpha = 0.5f;
 
+        private CanvasGroup _canvasGroup;
         private CanvasGroup _statsCanvasGroup;
         private CanvasGroup _openButtonCanvasGroup;
         private Vector2 _statsPosition;
@@ -41,6 +43,40 @@ namespace Features.OverlayPack.Views
             StopAnimation();
         }
 
+        public void SetAlive()
+        {
+            Initialize();
+            StopAnimation();
+
+            pickUnitButton.interactable = true;
+            _canvasGroup.alpha = 1f;
+            _canvasGroup.blocksRaycasts = true;
+            ApplyStateImmediately(_isOpen);
+        }
+
+        public void SetDead()
+        {
+            Initialize();
+            StopAnimation();
+
+            pickUnitButton.interactable = false;
+            _canvasGroup.alpha = dimmedAlpha;
+            _canvasGroup.blocksRaycasts = false;
+            statsPanel.gameObject.SetActive(false);
+            openStatsButton.gameObject.SetActive(false);
+        }
+
+        public void SetEmpty()
+        {
+            Initialize();
+            StopAnimation();
+
+            pickUnitButton.interactable = false;
+            _canvasGroup.alpha = 0f;
+            _canvasGroup.blocksRaycasts = false;
+            ClearStats();
+        }
+
         public void UpdateStats(
             Sprite sprite,
             int currentHealth,
@@ -50,6 +86,7 @@ namespace Features.OverlayPack.Views
             int maxSpeed)
         {
             pickUnitButton.image.sprite = sprite;
+            pickUnitButton.image.enabled = true;
             healthText.text = $"{currentHealth}/{maxHealth}";
             defenceText.text = defence.ToString();
             speedText.text = $"{currentSpeed}/{maxSpeed}";
@@ -57,6 +94,8 @@ namespace Features.OverlayPack.Views
 
         public void ClearStats()
         {
+            pickUnitButton.image.sprite = null;
+            pickUnitButton.image.enabled = false;
             healthText.text = "-";
             defenceText.text = "-";
             speedText.text = "-";
@@ -86,6 +125,7 @@ namespace Features.OverlayPack.Views
             _statsScale = statsPanel.localScale;
             _openButtonPosition = openStatsButton.anchoredPosition;
             _openButtonScale = openStatsButton.localScale;
+            _canvasGroup = GetCanvasGroup(this);
             _statsCanvasGroup = GetCanvasGroup(statsPanel);
             _openButtonCanvasGroup = GetCanvasGroup(openStatsButton);
             _isInitialized = true;

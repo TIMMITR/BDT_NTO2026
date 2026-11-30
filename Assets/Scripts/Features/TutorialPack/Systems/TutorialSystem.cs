@@ -1,9 +1,16 @@
 using System;
 using System.Collections.Generic;
 using Configs;
+using Features.CellSelectionPack.Components;
+using Features.CellSelectionPack.Requests;
+using Features.CellSelectionPack.Tags;
 using Features.CellTrackPack.Events;
+using Features.GridPack.Components;
+using Features.GridPack.Data;
 using Features.FightPack.Components;
 using Features.HealthPack;
+using Features.ItemsPack.Cards.Events;
+using Features.PlayerPack.Events;
 using Features.SpellPack.Components;
 using Features.StatePack.Components;
 using Features.StatePack.Events;
@@ -30,7 +37,16 @@ namespace Features.TutorialPack.Systems
         SpellUsed,
         EnemyHit,
         PlayerTurnEnded,
-        BaseDestroyed 
+        BaseDestroyed,
+        PlayerUnitClicked,
+        EnemyUnitClicked,
+        PathDrawn,
+        RangeShown,
+        SpellIndexSelected,
+        TargetCellClicked,
+        UnitReachedCell,
+        CameraButtonClicked,
+        CardUsed
     }
 
     [Serializable]
@@ -38,6 +54,10 @@ namespace Features.TutorialPack.Systems
     {
         public StoryTalk talk;
         public TutorialSignal stopSignal = TutorialSignal.None;
+        public int spellIndex;
+        public int cellQ;
+        public int cellR;
+        public bool highlightTargetCell;
         public bool freezeTime = true;
     }
     
@@ -65,21 +85,33 @@ namespace Features.TutorialPack.Systems
         private Filter _baseFilter;
         private Filter _typingFilter;
         private Filter _phaseFilter;
+        private Filter _unitFilter;
 
         private Stash<UnitComponent> _unitStash;
         private Stash<TypingComponent> _typingStash;
         private Stash<TurnPhaseComponent> _phaseStash;
         private Stash<TutorialComponent> _tutorialStash;
+        private Stash<SpellListComponent> _spellListStash;
+        private Stash<PlannedPathComponent> _plannedPathStash;
+        private Stash<PlannedRangeComponent> _plannedRangeStash;
+        private Stash<CellPositionComponent> _positionStash;
+        
+        private Singletone<PlayerSelectionTag> _selection;
 
         private Entity _tutorialEntity;
         
         private Request<StoryTalkShowRequest> _talkShowRequest;
         private Request<TypingSkipRequest> _typingSkipRequest;
+        private Request<ColorCellRequest> _colorCellRequest;
         
         private Event<UnitMovedEvent> _movedEvent;
+        private Event<UnitClickedEvent> _unitClickedEvent;
+        private Event<CellClickedEvent> _cellClickedEvent;
         private Event<CellChooseChangedEvent> _cellEvent;
         private Event<HealthChangedEvent> _healthEvent;
         private Event<PhaseChangedEvent> _phaseEvent;
+        private Event<CameraButtonClickedEvent> _cameraButtonEvent;
+        private Event<CardUsedEvent> _cardUsedEvent;
         private Event<StoryTalkStartEvent> _talkStartEvent;
         private Event<StoryTalkFinishEvent> _talkFinishEvent;
 
@@ -92,25 +124,37 @@ namespace Features.TutorialPack.Systems
         public void OnAwake()
         {
             _movedEvent = World.GetEvent<UnitMovedEvent>();
+            _unitClickedEvent = World.GetEvent<UnitClickedEvent>();
+            _cellClickedEvent = World.GetEvent<CellClickedEvent>();
             _cellEvent = World.GetEvent<CellChooseChangedEvent>();
             _healthEvent = World.GetEvent<HealthChangedEvent>();
             _phaseEvent = World.GetEvent<PhaseChangedEvent>();
+            _cameraButtonEvent = World.GetEvent<CameraButtonClickedEvent>();
+            _cardUsedEvent = World.GetEvent<CardUsedEvent>();
             _talkStartEvent = World.GetEvent<StoryTalkStartEvent>();
             _talkFinishEvent = World.GetEvent<StoryTalkFinishEvent>();
 
             _talkShowRequest = World.GetRequest<StoryTalkShowRequest>();
             _typingSkipRequest = World.GetRequest<TypingSkipRequest>();
+            _colorCellRequest = World.GetRequest<ColorCellRequest>();
 
             _spellFilter = World.Filter.With<SpellDataComponent>().With<UnitComponent>().Build();
             _attackFilter = World.Filter.With<AttackDesireComponent>().With<UnitComponent>().Build();
             _baseFilter = World.Filter.With<BaseTag>().With<DeadTag>().Build();
             _typingFilter = World.Filter.With<TypingComponent>().Build();
             _phaseFilter = World.Filter.With<TurnPhaseComponent>().Build();
+            _unitFilter = World.Filter.With<UnitComponent>().Build();
 
             _unitStash = World.GetStash<UnitComponent>();
             _typingStash = World.GetStash<TypingComponent>();
             _phaseStash = World.GetStash<TurnPhaseComponent>();
             _tutorialStash = World.GetStash<TutorialComponent>();
+            _spellListStash = World.GetStash<SpellListComponent>();
+            _plannedPathStash = World.GetStash<PlannedPathComponent>();
+            _plannedRangeStash = World.GetStash<PlannedRangeComponent>();
+            _positionStash = World.GetStash<CellPositionComponent>();
+
+            _selection = new Singletone<PlayerSelectionTag>(World);
         }
 
         public void OnUpdate(float deltaTime)
@@ -132,6 +176,14 @@ namespace Features.TutorialPack.Systems
             if (_isFinished)
                 return;
 
+            if (_index >= 0 && _index < _steps.Count && _steps[_index].highlightTargetCell)
+            {
+                var step = _steps[_index];
+                _colorCellRequest.Publish(
+                    new ColorCellRequest(new CellCoord(step.cellQ, step.cellR), ColorType.Tutorial),
+                    allowNextFrame: true);
+            }
+
             if (!_isStarted)
             {
                 if (_skipFrames > 0)
@@ -148,7 +200,7 @@ namespace Features.TutorialPack.Systems
             {
                 TickTalk(sawTalkFinish);
             }
-            else if (SignalFired(_steps[_index].stopSignal, isSpellSelected, isBaseDead))
+            else if (SignalFired(_steps[_index], isSpellSelected, isBaseDead))
             {
                 NextStep();
             }
@@ -171,7 +223,7 @@ namespace Features.TutorialPack.Systems
 
                 var step = _steps[_index];
 
-                ApplyTutorial(step.stopSignal);
+                ApplyTutorial(step);
 
                 if (step.talk != null)
                 {
@@ -224,14 +276,14 @@ namespace Features.TutorialPack.Systems
                 NextStep();
         }
 
-        private void ApplyTutorial(TutorialSignal signal)
+        private void ApplyTutorial(TutorialStep step)
         {
             if (_tutorialEntity == default)
                 _tutorialEntity = World.CreateEntity();
 
             var tutorial = new TutorialComponent();
 
-            switch (signal)
+            switch (step.stopSignal)
             {
                 case TutorialSignal.UnitMoved:
                     tutorial.allowMove = true;
@@ -247,6 +299,29 @@ namespace Features.TutorialPack.Systems
                 case TutorialSignal.PlayerTurnEnded:
                     tutorial.allowEndTurn = true;
                     break;
+                case TutorialSignal.SpellIndexSelected:
+                    tutorial.allowSpellSelect = true;
+                    break;
+                case TutorialSignal.UnitReachedCell:
+                    tutorial.allowMove = true;
+                    break;
+                case TutorialSignal.CardUsed:
+                    tutorial.allowItems = true;
+                    break;
+            }
+
+            if (tutorial.allowMove && step.highlightTargetCell)
+            {
+                tutorial.limitMoveToCell = true;
+                tutorial.moveCellQ = step.cellQ;
+                tutorial.moveCellR = step.cellR;
+            }
+
+            if (tutorial.allowAttack && step.highlightTargetCell)
+            {
+                tutorial.limitAttackToCell = true;
+                tutorial.attackCellQ = step.cellQ;
+                tutorial.attackCellR = step.cellR;
             }
 
             _tutorialStash.Set(_tutorialEntity, tutorial);
@@ -262,9 +337,9 @@ namespace Features.TutorialPack.Systems
             Debug.Log("Step finished");
         }
 
-        private bool SignalFired(TutorialSignal signal, bool spellSelectedNow, bool baseDeadNow)
+        private bool SignalFired(TutorialStep step, bool spellSelectedNow, bool baseDeadNow)
         {
-            switch (signal)
+            switch (step.stopSignal)
             {
                 case TutorialSignal.UnitMoved:
                     foreach (var _ in _movedEvent.publishedChanges)
@@ -290,7 +365,7 @@ namespace Features.TutorialPack.Systems
 
                 case TutorialSignal.EnemyHit:
                     foreach (var e in _healthEvent.publishedChanges)
-                        if (e.delta < 0 && _unitStash.Has(e.entity) && _unitStash.Get(e.entity).teamSide == TeamSide.Enemy)
+                        if (e.delta < 0 && !World.IsDisposed(e.entity) && _unitStash.Has(e.entity) && _unitStash.Get(e.entity).teamSide == TeamSide.Enemy)
                             return true;
                     
                     return false;
@@ -304,6 +379,65 @@ namespace Features.TutorialPack.Systems
 
                 case TutorialSignal.BaseDestroyed:
                     return baseDeadNow && !_baseDeadPrev;
+
+                case TutorialSignal.PlayerUnitClicked:
+                    foreach (var e in _unitClickedEvent.publishedChanges)
+                        if (!World.IsDisposed(e.unit) && _unitStash.Has(e.unit) && _unitStash.Get(e.unit).teamSide == TeamSide.Player)
+                            return true;
+
+                    return false;
+
+                case TutorialSignal.EnemyUnitClicked:
+                    foreach (var e in _unitClickedEvent.publishedChanges)
+                        if (!World.IsDisposed(e.unit) && _unitStash.Has(e.unit) && _unitStash.Get(e.unit).teamSide == TeamSide.Enemy)
+                            return true;
+
+                    return false;
+
+                case TutorialSignal.PathDrawn:
+                    return _plannedPathStash.Has(_selection.Entity)
+                           && _plannedPathStash.Get(_selection.Entity).path.Count > 1;
+
+                case TutorialSignal.RangeShown:
+                    return _plannedRangeStash.Has(_selection.Entity);
+
+                case TutorialSignal.SpellIndexSelected:
+                    foreach (var unit in _spellFilter)
+                        if (_unitStash.Get(unit).teamSide == TeamSide.Player
+                            && _spellListStash.Has(unit)
+                            && _spellListStash.Get(unit).currentIndex == step.spellIndex)
+                            return true;
+
+                    return false;
+
+                case TutorialSignal.TargetCellClicked:
+                    foreach (var e in _cellClickedEvent.publishedChanges)
+                        if (e.cellCoord.Q == step.cellQ && e.cellCoord.R == step.cellR)
+                            return true;
+
+                    return false;
+
+                case TutorialSignal.CameraButtonClicked:
+                    foreach (var _ in _cameraButtonEvent.publishedChanges)
+                        return true;
+
+                    return false;
+
+                case TutorialSignal.CardUsed:
+                    foreach (var _ in _cardUsedEvent.publishedChanges)
+                        return true;
+
+                    return false;
+
+                case TutorialSignal.UnitReachedCell:
+                    foreach (var unit in _unitFilter)
+                        if (_unitStash.Get(unit).teamSide == TeamSide.Player
+                            && _positionStash.Has(unit)
+                            && _positionStash.Get(unit).coord.Q == step.cellQ
+                            && _positionStash.Get(unit).coord.R == step.cellR)
+                            return true;
+
+                    return false;
 
                 default:
                     return false;

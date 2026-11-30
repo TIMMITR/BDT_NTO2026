@@ -29,7 +29,7 @@ namespace Features.EnemyAIPack.Systems
         {
             foreach (var evt in _healthChangedEvent.publishedChanges)
             {
-                if (!_unitStash.Has(evt.entity))
+                if (World.IsDisposed(evt.entity) || !_unitStash.Has(evt.entity))
                     continue;
                 
                 ref var unitComp = ref _unitStash.Get(evt.entity); // пока что логика такая: кто-то атаковал игрока -> больше юнитов пойдут его атаковать

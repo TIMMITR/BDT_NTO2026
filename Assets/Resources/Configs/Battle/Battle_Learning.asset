@@ -30,7 +30,7 @@ MonoBehaviour:
     blocked: 0
     unitConfig: {fileID: 11400000, guid: 3bddafe26b13a444f92c91c32f4bc2c8, type: 2}
   - q: -1
-    r: 4
+    r: 2
     moveCost: 1
     blocked: 0
     unitConfig: {fileID: 11400000, guid: 3bddafe26b13a444f92c91c32f4bc2c8, type: 2}

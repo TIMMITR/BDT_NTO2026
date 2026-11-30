@@ -57,7 +57,8 @@ namespace Features.StoryTalkPack.Systems
                 _activeTalk = request.talk;
                 _lineIndex = 0;
 
-                _stateChangeRequest.Publish(new PlayerStateChangeRequest { positionState = false }, allowNextFrame: true);
+                if (_activeTalk.LookOnWarlock)
+                    _stateChangeRequest.Publish(new PlayerStateChangeRequest { positionState = false }, allowNextFrame: true);
                 _talkStartedEvent.NextFrame(new StoryTalkStartEvent {talk = _activeTalk });
 
                 if (!PlayLine())

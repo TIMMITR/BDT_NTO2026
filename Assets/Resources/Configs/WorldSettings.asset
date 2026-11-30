@@ -19,7 +19,7 @@ MonoBehaviour:
   defaultMoveCost: 1
   dialogueCharsPerSecond: 40
   voiceCharacterInterval: 3
-  dialogueStayTime: 2
+  dialogueStayTime: 4
   quickTalkGlobalCooldownSeconds: 15
   quickTalkCandidateTtlSeconds: 5
   rotationSpeedModifier: {x: 0.8, y: 1.25}
@@ -35,12 +35,23 @@ MonoBehaviour:
     moveEase: 13
     rotateEase: 4
     slideEase: 6
+  spawnAnimation:
+    playerFlyDirection: {x: 0, y: -1}
+    enemyFlyDirection: {x: 0, y: 1}
+    directionSpread: 180
+    distance: 3
+    height: 5
+    duration: 1.2
+    staggerDelay: 0.06
+    ease: 9
+    dropEase: 8
   colorData:
     clickedColor: {r: 0.10512066, g: 1, b: 0, a: 0.6666667}
     chosenColor: {r: 1, g: 0.50889933, b: 0, a: 0.69411767}
     pathColor: {r: 0, g: 1, b: 0.973691, a: 0.5647059}
     attackColor: {r: 0.69182384, g: 0.036984242, b: 0.036984242, a: 0.6666667}
     rangeColor: {r: 0, g: 0.35031843, b: 1, a: 0.54509807}
+    tutorialColor: {r: 0.34589437, g: 0.0016018861, b: 0.509434, a: 1}
   unitHitColor: {r: 0.93710685, g: 0.032415535, b: 0.032415535, a: 1}
   unitHealColor: {r: 0.054863155, g: 0.91823894, b: 0.054863155, a: 1}
   unitFlashDuration: 0.15

@@ -29,7 +29,7 @@ namespace Features.EnemyAIPack.Systems
         {
             foreach (var evt in _controlPointChangedEvent.publishedChanges)
             {
-                if (!_controlPointStash.Has(evt.controlPoint))
+                if (World.IsDisposed(evt.controlPoint) || !_controlPointStash.Has(evt.controlPoint))
                     continue;
 
                 if (_controlPointStash.Get(evt.controlPoint).teamSide != TeamSide.Player)

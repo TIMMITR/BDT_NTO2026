@@ -80,7 +80,7 @@ namespace Scenes.Game
             _updateGroup.AddSystem(new CameraTargetMoveSystem(
                 gameContext.cameraCorridorStart,
                 gameContext.cameraCorridorEnd));    
-            _updateGroup.AddSystem(new BattleSystem(gameContext.gamePlan));
+            _updateGroup.AddSystem(new BattleSystem(gameContext.gamePlan, gameContext.introTalk));
 
             // Блок выбора клетки и подсветки
                 
@@ -121,7 +121,7 @@ namespace Scenes.Game
             _updateGroup.AddSystem(new CardsSystem(globalContext.cardsConfig));
             _updateGroup.AddSystem(new VireteSystem(globalContext.worldSettings));
             _updateGroup.AddSystem(new HourglassSystem(globalContext.worldSettings));
-            _updateGroup.AddSystem(new UnitSpawnSystem());
+            _updateGroup.AddSystem(new UnitSpawnSystem(globalContext.worldSettings));
             _updateGroup.AddSystem(new ChangeAnimationDataSystem(globalContext.worldSettings.moveDataList));
             _updateGroup.AddSystem(new PlayerPositionStateSystem());
 

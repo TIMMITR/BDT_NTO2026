@@ -109,7 +109,7 @@ namespace Features.CameraPack.Systems
             {
                 ref var selected = ref _selectedUnitStash.Get(selection);
 
-                if (_cellPositionStash.Has(selected.unit))
+                if (!World.IsDisposed(selected.unit) && _cellPositionStash.Has(selected.unit))
                 {
                     var unitCoord = _cellPositionStash.Get(selected.unit).coord;
                     var unitDepth = 2 * unitCoord.R + unitCoord.Q;

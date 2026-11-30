@@ -35,6 +35,9 @@ namespace Configs
         [Header("Unit Movement")]
         public List<AnimationData> moveDataList = new() { new AnimationData() };
 
+        [Header("Unit Spawn")]
+        public SpawnAnimationData spawnAnimation = new();
+
         [Header("Color")]
         public ColorData colorData;
 
@@ -69,6 +72,20 @@ namespace Configs
     }
 
     [Serializable]
+    public class SpawnAnimationData
+    {
+        public Vector2 playerFlyDirection = new(0f, -1f);
+        public Vector2 enemyFlyDirection = new(0f, 1f);
+        [Range(0f, 180f)] public float directionSpread = 180f;
+        public float distance = 0.8f;
+        public float height = 3f;
+        [Min(0.01f)] public float duration = 0.6f;
+        public float staggerDelay = 0.06f;
+        public Ease ease = Ease.OutCubic;
+        public Ease dropEase = Ease.InQuad;
+    }
+
+    [Serializable]
     public struct ColorData
     {
         public Color clickedColor;
@@ -76,5 +93,6 @@ namespace Configs
         public Color pathColor;
         public Color attackColor;
         public Color rangeColor;
+        public Color tutorialColor;
     }
 }

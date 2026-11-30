@@ -10,7 +10,9 @@ namespace Features.StoryTalkPack.Data
         
         // сдесь еще что-то можно хранить
         [SerializeField] private List<DialogueLine> lines = new();
+        [SerializeField] private bool lookOnWarlock = true;
 
         public IReadOnlyList<DialogueLine> Lines => lines;
+        public bool LookOnWarlock => lookOnWarlock;
     }
 }

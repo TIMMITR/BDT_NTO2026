@@ -23,12 +23,9 @@ namespace Features.OverlayPack.Views
             ClearBindings();
         }
 
-        public void SetBound(int index, bool bound)
-        {
-            pickUnitViews[index].pickUnitButton.interactable = bound;
-            if (!bound)
-                pickUnitViews[index].ClearStats();
-        }
+        public void SetAlive(int index) => pickUnitViews[index].SetAlive();
+
+        public void SetDead(int index) => pickUnitViews[index].SetDead();
 
         public void UpdateStats(
             Sprite sprite,
@@ -45,10 +42,7 @@ namespace Features.OverlayPack.Views
         public void ClearBindings()
         {
             foreach (var view in pickUnitViews)
-            {
-                view.pickUnitButton.interactable = false;
-                view.ClearStats();
-            }
+                view.SetEmpty();
         }
     }
 }

@@ -26,6 +26,8 @@ namespace Features.BattlePack.Systems
         private Stash<DeadTag> _deadStash;
         private Stash<DestroyTag> _destroyStash;
         private Stash<UnitComponent> _unitStash;
+        private Stash<BaseTag> _baseTagStash;
+        private Stash<ControlPointComponent> _controlPointStash;
 
         private Request<BattleRequest> _battleRequest;
         private Request<StartPlayerTurnRequest> _startPlayerTurnRequest;
@@ -58,6 +60,8 @@ namespace Features.BattlePack.Systems
             _deadStash = World.GetStash<DeadTag>();
             _destroyStash = World.GetStash<DestroyTag>();
             _unitStash = World.GetStash<UnitComponent>();
+            _baseTagStash = World.GetStash<BaseTag>();
+            _controlPointStash = World.GetStash<ControlPointComponent>();
 
             _battleRequest = World.GetRequest<BattleRequest>();
             _startPlayerTurnRequest = World.GetRequest<StartPlayerTurnRequest>();
@@ -83,6 +87,8 @@ namespace Features.BattlePack.Systems
                     BeginTransition(false);
                 else if (!HasAlivePlayerUnits())
                     BeginTransition(true);
+                else if (!HasAliveEnemyUnits() && AllPointsCaptured())
+                    BeginTransition(false);
             }
 
             if (!_transitionPending || !_controlPointFilter.IsEmpty() || !_unitFilter.IsEmpty())
@@ -159,6 +165,28 @@ namespace Features.BattlePack.Systems
                     return true;
             }
             return false;
+        }
+
+        private bool HasAliveEnemyUnits()
+        {
+            foreach (var unit in _unitFilter)
+            {
+                if (_deadStash.Has(unit) || _destroyStash.Has(unit) || _baseTagStash.Has(unit))
+                    continue;
+
+                if (_unitStash.Get(unit).teamSide == TeamSide.Enemy)
+                    return true;
+            }
+            return false;
+        }
+
+        private bool AllPointsCaptured()
+        {
+            foreach (var controlPoint in _controlPointFilter)
+                if (_controlPointStash.Get(controlPoint).teamSide != TeamSide.Player)
+                    return false;
+
+            return true;
         }
 
         public void Dispose() {}

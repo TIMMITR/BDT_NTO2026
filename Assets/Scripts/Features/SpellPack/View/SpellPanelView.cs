@@ -17,20 +17,21 @@ namespace Features.SpellPack.View
             for (var i = 0; i < spellViews.Count; i++)
             {
                 var index = i;
-                spellViews[i].Clicked += () => spellClicked?.Invoke(index);
-                spellViews[i].TooltipRequested += tooltip.Show;
-                spellViews[i].TooltipCancelled += tooltip.Hide;
+                spellViews[i].clicked += () => spellClicked?.Invoke(index);
+                spellViews[i].tooltipRequested += tooltip.Show;
+                spellViews[i].tooltipCancelled += tooltip.Hide;
             }
 
             Clear();
         }
 
-        public void Bind(IReadOnlyList<SpellConfigSo> spells, int selectedIndex)
+        public void Bind(IReadOnlyList<SpellConfigSo> spells, int selectedIndex, HashSet<SpellConfigSo> usedSpells)
         {
             for (var i = 0; i < spellViews.Count; i++)
             {
                 var spell = i < spells.Count ? spells[i] : null;
-                spellViews[i].Bind(spell, i == selectedIndex);
+                var used = spell != null && usedSpells != null && usedSpells.Contains(spell);
+                spellViews[i].Bind(spell, i == selectedIndex, used);
             }
         }
 
