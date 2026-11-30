@@ -86,7 +86,7 @@ namespace Features.UnitPack.Systems
         }
 
         // "Шахматный" прыжок по высокой дуге, разворот - во время взлёта
-        private static Sequence BuildHopStep(Transform tr, Vector3 from, Vector3 to, float baseY, AnimationData data)
+        public static Sequence BuildHopStep(Transform tr, Vector3 from, Vector3 to, float baseY, AnimationData data)
         {
             var sequence = Sequence.Create();
 

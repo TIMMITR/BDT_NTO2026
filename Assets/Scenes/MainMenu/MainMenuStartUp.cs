@@ -2,6 +2,7 @@ using Features.AudioPack.Systems;
 using Features.ButtonsPack;
 using Features.CameraPack.Systems;
 using Features.InputPack;
+using Features.PatrolPack.Systems;
 using Features.PlayerPack.Systems;
 using Features.RaycastPack;
 using Features.ScenePack;
@@ -51,6 +52,7 @@ namespace Scenes.MainMenu
             _updateGroup.AddSystem(new RaycastSystem());
             // todo движение камеры на сцене как нибудь
             _updateGroup.AddSystem(new SimpleAnimationSystem(globalContext.worldSettings));
+            _updateGroup.AddSystem(new UnitPatrolSystem());
             
             _updateGroup.AddSystem(new ButtonsSystem(mainMenuContext.gameSceneName));
             _updateGroup.AddSystem(new SceneSystem(globalContext.transitionSettings));
