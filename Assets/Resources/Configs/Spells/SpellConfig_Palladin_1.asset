@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: "\u041D\u0435\u0431\u0435\u0441\u043D\u0430\u044F \u043A\u0430\u0440\u0430"
   description: "\u041D\u0435 \u043F\u043B\u0430\u0442\u0438\u0442\u044C \u043D\u0430\u043B\u043E\u0433\u0438
     - \u0442\u043E\u0436\u0435 \u0433\u0440\u0435\u0445"
-  icon: {fileID: 21300000, guid: 8f0d7c91c9ee78d45a92001cabb091ab, type: 3}
+  icon: {fileID: 21300000, guid: cf7768c387fa2a846956660443932a41, type: 3}
   iconScale: 0.67
   spellType: 0
   damage: 7

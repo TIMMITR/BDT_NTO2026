@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: "\u0417\u0430\u0440\u044F\u0434 \u0432\u043E\u0437\u0434\u0443\u0445\u0430"
   description: "\u0421\u0430\u043C\u044B\u0439 \u0432\u043E\u0437\u0434\u0443\u0445\u0430\u043D\u043D\u044B\u0439
     \u0432\u043E\u0437\u0434\u0443\u0445\u0430\u043D"
-  icon: {fileID: 21300000, guid: 8974624342c40f44fb9c9f920f95c987, type: 3}
+  icon: {fileID: 21300000, guid: 6db879ca91d933d42ab92bdec398f80a, type: 3}
   iconScale: 0.7
   spellType: 0
   damage: 1
@@ -26,7 +26,7 @@ MonoBehaviour:
   ignoreArmor: 0
   isMultipleHit: 1
   canHitAllies: 1
-  strikeAtTarget: 1
+  strikeAtTarget: 0
   punchDistance: 2
   punchDamage: 1
   punchReturnDistance: 0
@@ -35,7 +35,7 @@ MonoBehaviour:
   nextSpellDelay: 0
   projectilePrefab: {fileID: 8241781037024382630, guid: e06fd248e698851439f233e0f128b707, type: 3}
   explosionPrefab: {fileID: 0}
-  projectileSpeed: 0
-  projectileHeight: 2
-  swayAmplitude: 0
-  explosionLifetime: 0
+  projectileSpeed: 2
+  projectileHeight: 0.2
+  swayAmplitude: 1
+  explosionLifetime: 3
