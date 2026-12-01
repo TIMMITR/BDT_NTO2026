@@ -16,7 +16,7 @@ MonoBehaviour:
   description: "\u0421\u0430\u043C\u044B\u0439 \u0432\u043E\u0437\u0434\u0443\u0445\u0430\u043D\u043D\u044B\u0439
     \u0432\u043E\u0437\u0434\u0443\u0445\u0430\u043D"
   icon: {fileID: 21300000, guid: 8974624342c40f44fb9c9f920f95c987, type: 3}
-  iconScale: 1
+  iconScale: 0.7
   spellType: 0
   damage: 1
   range: 2

@@ -30,12 +30,13 @@ MonoBehaviour:
   bobbingSpeedModifier: {x: 0.85, y: 1.15}
   randomizeBobbingPhase: 1
   moveDataList:
-  - moveDuration: 0.6
+  - moveDuration: 0.5
     arcHeight: 0.4
     rotateSpeed: 270
     moveEase: 13
     rotateEase: 4
     slideEase: 6
+  unitStepLandingPause: 0.1
   spawnAnimation:
     playerFlyDirection: {x: 0, y: -1}
     enemyFlyDirection: {x: 0, y: 1}

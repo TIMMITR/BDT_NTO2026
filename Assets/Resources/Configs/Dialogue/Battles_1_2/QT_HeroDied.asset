@@ -22,5 +22,5 @@ MonoBehaviour:
     voice: {fileID: 0}
   priority: 30
   cooldownSeconds: 300
-  oncePerBattle: 0
+  oncePerBattle: 1
   oncePerRun: 0

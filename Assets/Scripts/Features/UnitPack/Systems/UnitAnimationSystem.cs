@@ -24,7 +24,14 @@ namespace Features.UnitPack.Systems
         private Stash<UnitComponent> _unitStash;
 
         private Event<UnitMovedEvent> _unitMovedEvent;
-        
+
+        private readonly WorldSettingsSo _worldSettings;
+
+        public UnitAnimationSystem(WorldSettingsSo worldSettings)
+        {
+            _worldSettings = worldSettings;
+        }
+
         public void OnAwake()
         {
             _animationFilter = World.Filter.With<UnitAnimationComponent>().Build();
@@ -67,6 +74,18 @@ namespace Features.UnitPack.Systems
                         _unitAnimationStash.Remove(entity);
                         continue;
                     }
+
+                    if (!animationComp.isSlide)
+                    {
+                        animationComp.stepWait = _worldSettings.unitStepLandingPause;
+                        continue;
+                    }
+                }
+
+                if (animationComp.stepWait > 0f)
+                {
+                    animationComp.stepWait -= deltaTime;
+                    continue;
                 }
 
                 var animationData = _animationDataStash.Get(_grid.Entity).animationData;

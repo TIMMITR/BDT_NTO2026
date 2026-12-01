@@ -13,15 +13,17 @@ namespace Features.UnitPack.Components
         public int index;
         public Sequence sequence;
         public bool isStepPlaying;
+        public float stepWait;
 
         public UnitAnimationComponent(List<CellCoord> points, bool isSlide)
         {
             this.points = points;
             this.isSlide = isSlide;
-            
+
             index = 1;
             sequence = default;
             isStepPlaying = false;
+            stepWait = 0f;
         }
     }
 }

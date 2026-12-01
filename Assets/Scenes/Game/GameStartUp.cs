@@ -98,7 +98,7 @@ namespace Scenes.Game
             _updateGroup.AddSystem(new DelayAttackSystem());
             _updateGroup.AddSystem(new ProjectileSystem());
             _updateGroup.AddSystem(new AttackSystem());
-            _updateGroup.AddSystem(new UnitAnimationSystem());
+            _updateGroup.AddSystem(new UnitAnimationSystem(globalContext.worldSettings));
             _updateGroup.AddSystem(new UnitFlashSystem(globalContext.worldSettings));
             
             // Блок "контрольных точек"

@@ -35,6 +35,7 @@ namespace Configs
         
         [Header("Unit Movement")]
         public List<AnimationData> moveDataList = new() { new AnimationData() };
+        public float unitStepLandingPause = 0.1f;
 
         [Header("Unit Spawn")]
         public SpawnAnimationData spawnAnimation = new();
